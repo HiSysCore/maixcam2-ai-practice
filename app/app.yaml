@@ -1,0 +1,23 @@
+id: qwen_chat
+name: Qwen Chat
+name[zh]: Qwen 对话
+version: 1.1.3
+icon: assets/icon.png
+author: HiSysCore
+desc: Chat with on-device Qwen3.5-2B using the camera, microphone, or LAN browser
+desc[zh]: 使用摄像头、语音或局域网浏览器与板端 Qwen3.5-2B 对话
+files:
+  - LICENSE
+  - NOTICE
+  - app.yaml
+  - main.py
+  - engine.py
+  - conversation.py
+  - media.py
+  - vision.py
+  - screen_ui.py
+  - repeat_profile.py
+  - web_server.py
+  - assets
+  - bin
+  - model

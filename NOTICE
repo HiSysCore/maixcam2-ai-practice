@@ -1,0 +1,15 @@
+MaixCAM2 Qwen3.5-2B
+Copyright 2026 HiSysCore and contributors
+
+This project adapts Qwen3.5-2B by the Qwen team to MaixCAM2.
+The original Qwen3.5-2B checkpoint and tokenizer are available under the
+Apache License, Version 2.0 at https://huggingface.co/Qwen/Qwen3.5-2B.
+The deployment weights are derived from that checkpoint through quantization,
+calibration, graph conversion, and compilation. The app package uses the
+upstream tokenizer and chat template.
+
+The application uses the MaixPy APIs provided by Sipeed and loads the AXERA
+runtime provided by the target firmware. See https://github.com/sipeed/MaixPy
+and https://github.com/AXERA-TECH for those projects and their terms.
+Builds of the ARM64 executables use the GNU C++ runtime under its applicable
+GCC Runtime Library Exception.

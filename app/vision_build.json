@@ -1,0 +1,27 @@
+{
+  "model_type": "ONNX",
+  "target_hardware": "AX620E",
+  "npu_mode": "NPU2",
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "image",
+        "calibration_dataset": "calibration.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      }
+    ],
+    "calibration_method": "MinMax",
+    "conv_bias_data_type": "FP32",
+    "enable_smooth_quant": true,
+    "layer_configs": [
+      {
+        "start_tensor_names": ["DEFAULT"],
+        "end_tensor_names": ["DEFAULT"],
+        "data_type": "U16"
+      }
+    ]
+  },
+  "onnx_opt": {"model_check": false},
+  "compiler": {"check": 0, "npu_perf": false}
+}

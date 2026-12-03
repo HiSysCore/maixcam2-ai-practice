@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+package=${QWEN35_PULSAR2_PACKAGE:-"$root/../7.0-patch1/ax_pulsar2_7.0_patch1_lite_package"}
+package=$(cd -- "$package" && pwd)
+export PYTHONHOME="$package/python3"
+export PYTHONPATH="$package/pulsar2:$package/pulsar2/axnn:$package/pulsar2/axnn/tools"
+export LD_LIBRARY_PATH="$package/lib"
+export OPENBLAS_NUM_THREADS=${QWEN35_BLAS_THREADS:-1}
+export OMP_NUM_THREADS=${QWEN35_OMP_THREADS:-1}
+
+exec "$package/lib/ld-linux-x86-64.so.2" "$package/python3/bin/python3" "$@"

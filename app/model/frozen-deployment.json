@@ -1,0 +1,25 @@
+{
+  "checkpoint_step": 43200,
+  "attention_scales_sha256": "0f41220d30e858b0025ee35499043d2151d0e62ca604cc8cdded3fafffbbc63d",
+  "decoder_dir": "models/frozen-p4-43200",
+  "method": "soft-repeat-structure-protected",
+  "profile": {
+    "decoder": {
+      "temperature": 0.0,
+      "top_k": 20,
+      "top_p": 1.0,
+      "presence": 0.0,
+      "repetition": 1.0,
+      "repeat_run_cost": 1.3,
+      "ngram": 0
+    },
+    "repeat_minimum": 4,
+    "list_repeat_cost": 4.0,
+    "list_prefix_guard": true,
+    "list_first_token_guard": true,
+    "bullet_list_guard": true,
+    "numeric_repeat_cost": 3.0,
+    "protect_requested_repetition": true,
+    "protect_requested_dates": true
+  }
+}

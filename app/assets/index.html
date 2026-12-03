@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Qwen 对话</title>
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="stylesheet" href="/chat.css">
+  <script defer src="/chat.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <img src="/icon.png" alt="" width="42" height="42">
+      <div class="identity">
+        <h1>Qwen 对话</h1>
+        <p>Qwen3.5‑2B · MaixCAM2</p>
+      </div>
+      <div class="top-actions">
+        <span id="status" class="status" data-state="loading" role="status">正在连接</span>
+        <button id="new-chat" class="new-chat" type="button" disabled>新对话</button>
+      </div>
+    </div>
+  </header>
+  <main id="conversation" class="conversation">
+    <div id="welcome" class="welcome">
+      <p>输入消息，或在 MaixCAM2 上拍照、语音提问。</p>
+    </div>
+    <div id="messages" class="messages" role="log" aria-label="对话记录"></div>
+  </main>
+  <footer class="composer-area">
+    <div id="attachment" class="attachment" hidden>
+      <img id="attachment-image" alt="MaixCAM2 拍摄的照片" width="72" height="54">
+      <span>照片已就绪，将随下一条消息发送</span>
+    </div>
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <form id="composer" class="composer">
+      <label class="visually-hidden" for="input">消息</label>
+      <textarea id="input" rows="2" maxlength="1800" placeholder="输入消息…" aria-describedby="hint"></textarea>
+      <button id="send" type="submit" disabled>发送</button>
+    </form>
+    <p id="hint" class="hint">Enter 发送 · Shift + Enter 换行</p>
+  </footer>
+</body>
+</html>
