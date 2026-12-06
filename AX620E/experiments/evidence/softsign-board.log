@@ -1,0 +1,7 @@
+[WARNING] All of these options { --inputs-is-folder, --outputs-is-folder, --use-tensor-name } were already abandoned.
+  Total found {1} input stimulus folders.
+  Inferring model, total 1/1. Done.
+  ------------------------------------------------------
+  min =   0.631 ms   max =   0.631 ms   avg =   0.631 ms
+  ------------------------------------------------------
+

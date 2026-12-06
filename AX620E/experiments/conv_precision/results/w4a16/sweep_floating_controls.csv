@@ -1,0 +1,7 @@
+case,pre_dequantized,axmodel_byte_equal,outputs_byte_equal
+h8_w64_c64_bf16_s4_d10,h8_w64_c64_bf16_bf16_d10,True,True
+h8_w64_c64_bf16_s4_d18,h8_w64_c64_bf16_bf16_d18,True,True
+h8_w64_c64_bf16_s4_d2,h8_w64_c64_bf16_bf16_d2,True,True
+h8_w64_c64_fp16_s4_d10,h8_w64_c64_fp16_fp16_d10,True,True
+h8_w64_c64_fp16_s4_d18,h8_w64_c64_fp16_fp16_d18,True,True
+h8_w64_c64_fp16_s4_d2,h8_w64_c64_fp16_fp16_d2,True,True

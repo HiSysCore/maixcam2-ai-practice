@@ -1,0 +1,33 @@
+{
+  "downloaded_this_run": 775277313,
+  "total_received_bytes": 1919923871,
+  "sources": [
+    {
+      "key": "tulu_0",
+      "repo": "allenai/tulu-3-sft-mixture",
+      "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+      "source": "data/train-00000-of-00006.parquet",
+      "size": 361046463,
+      "sha256": "41d4524345443ccca4202df2f01d84d84371afcde36f637178e0e2bcd14f79c7",
+      "file": "tulu_0.parquet"
+    },
+    {
+      "key": "tulu_1",
+      "repo": "allenai/tulu-3-sft-mixture",
+      "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+      "source": "data/train-00001-of-00006.parquet",
+      "size": 477019443,
+      "sha256": "c612164eabfacb99e37de582bf91712f878602755cf87daaa514bdeebec71f56",
+      "file": "tulu_1.parquet"
+    },
+    {
+      "key": "tulu_2",
+      "repo": "allenai/tulu-3-sft-mixture",
+      "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+      "source": "data/train-00002-of-00006.parquet",
+      "size": 146926607,
+      "sha256": "e15d19cb441578dacefa251e18023e2612497eaead1191c8b31acebf1a45260b",
+      "file": "tulu_2.parquet"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+rows,n,op,status,logical_output_bytes,equal_reference
+1,32,AxAdd,compiled_and_ran,16,True
+1,32,AxMul,NPU_backend_build_failed,,
+128,32,AxAdd,compiled_and_ran,2048,True
+128,32,AxMul,NPU_backend_build_failed,,

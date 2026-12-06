@@ -1,0 +1,23 @@
+{
+  "downloaded_this_run": 466456387,
+  "sources": [
+    {
+      "key": "visual7w",
+      "repo": "HuggingFaceM4/the_cauldron",
+      "revision": "847a98a779b1652d65111daf20c972dfcd333605",
+      "source": "visual7w/train-00000-of-00009-c6610d0b14d32cb3.parquet",
+      "size": 456682936,
+      "sha256": "076a90fae7e237dde8b648a40b87ce9ff061ef4939388b4684af1e6a69b47051",
+      "file": "visual7w.parquet"
+    },
+    {
+      "key": "llava_wild",
+      "repo": "lmms-lab-encoder/llava-bench-in-the-wild",
+      "revision": "2c88d835d509b1372066db42ab7799255dbe9da2",
+      "source": "data/train-00000-of-00001.parquet",
+      "size": 9773451,
+      "sha256": "45aeb979bd19aa6766e005f77f6d3f31a46f09041a184dca6c247f508b1bbeed",
+      "file": "llava_wild.parquet"
+    }
+  ]
+}

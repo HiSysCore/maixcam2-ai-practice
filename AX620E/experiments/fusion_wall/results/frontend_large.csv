@@ -1,0 +1,7 @@
+case,conv_jobs,conv_output_zero_points,post_type,has_clip,has_TENG_post_task,ddr_read,ddr_write,swap,p50_us,p95_us,max_rel_l2,samples
+h224_w224_onnx_add_runtime_d1,32,122,AxQuantizedAdd,False,True,14452128,8028160,1605632,3632.6675,3806.2509,0.012025302,240
+h224_w224_onnx_add_scalar_d1,32,122,AxQuantizedAdd,False,True,6423936,6422528,0,2104.636,2282.97025,0.01620206,240
+h224_w224_onnx_conv_d1,32,122,,False,False,6423872,6422528,0,2100.5535,2283.2338,0.012732509,240
+h224_w224_onnx_relu_d1,32,0,,False,False,6423872,6422528,0,2100.4695,2276.7779,0.008163995,240
+h224_w224_onnx_relu_reshape_d1,32,122,AxClip,True,True,11240800,11239424,3211264,3575.586,3835.0481,0.012729771,240
+h224_w224_onnx_silu_d1,32,122,AxQuantizedSilu,False,True,6424512,6422528,0,2102.2405,2280.46925,0.01687972,240

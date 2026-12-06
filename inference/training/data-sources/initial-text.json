@@ -1,0 +1,86 @@
+{
+  "downloaded_this_run": 1500638600,
+  "sources": [
+    {
+      "key": "aya_train",
+      "repo": "CohereLabs/aya_dataset",
+      "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "source": "data/train-00000-of-00001.parquet",
+      "size": 137195800,
+      "sha256": "51baa85043b569ba117f41516b32d1b0e4e2647fb203a08933f98a556fb1fb06",
+      "file": "aya_train.parquet"
+    },
+    {
+      "key": "aya_test",
+      "repo": "CohereLabs/aya_dataset",
+      "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "source": "data/test-00000-of-00001.parquet",
+      "size": 977517,
+      "sha256": "52bbb79461bff9887c9987a5737d9a06f5ec6c78c08d770828c37fc182ce2cca",
+      "file": "aya_test.parquet"
+    },
+    {
+      "key": "oasst_train",
+      "repo": "OpenAssistant/oasst2",
+      "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+      "source": "data/train-00000-of-00001-88ba0162028a73fc.parquet",
+      "size": 63494018,
+      "sha256": "9638227b41b0a4fb69afa5d5c4b52e3fb6abfd56c9870d81bae32c9981e769b1",
+      "file": "oasst_train.parquet"
+    },
+    {
+      "key": "oasst_eval",
+      "repo": "OpenAssistant/oasst2",
+      "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+      "source": "data/validation-00000-of-00001-1deeef95c3248fe0.parquet",
+      "size": 3180111,
+      "sha256": "fd46c63babc0756909a957ee40975bcf5610d58c5d1ab5ff2c57c0f57be1f273",
+      "file": "oasst_eval.parquet"
+    },
+    {
+      "key": "ultra_train0",
+      "repo": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+      "source": "data/train_sft-00000-of-00003-a3ecf92756993583.parquet",
+      "size": 243999189,
+      "sha256": "afa8fa7426081b2a0e732fb50dbb5cd402a28ad5f0dbe66c0d996d63e7220727",
+      "file": "ultra_train0.parquet"
+    },
+    {
+      "key": "ultra_train1",
+      "repo": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+      "source": "data/train_sft-00001-of-00003-0a1804bcb6ae68c6.parquet",
+      "size": 243897199,
+      "sha256": "c8230190bc8b29084c974ff32f05589b458fad1908fc4b2fb2b9e1e9f7921f03",
+      "file": "ultra_train1.parquet"
+    },
+    {
+      "key": "ultra_train2",
+      "repo": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+      "source": "data/train_sft-00002-of-00003-ee46ed25cfae92c6.parquet",
+      "size": 244131731,
+      "sha256": "6fe7d2a5e95cf660f972ecaf304aa5632d7f53384e4b0e0d0f44d9c96733c03e",
+      "file": "ultra_train2.parquet"
+    },
+    {
+      "key": "ultra_test",
+      "repo": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+      "source": "data/test_sft-00000-of-00001-f7dfac4afe5b93f4.parquet",
+      "size": 81176553,
+      "sha256": "c18fd6e77395577652bdefbc5a87044ea799e989451ecfca5c6cf977ae5c6f70",
+      "file": "ultra_test.parquet"
+    },
+    {
+      "key": "share_zh",
+      "repo": "shareAI/ShareGPT-Chinese-English-90k",
+      "revision": "3d4c1c60b786129304a952f78b27b2d74e1f87c2",
+      "source": "sharegpt_jsonl/common_zh_70k.jsonl",
+      "size": 482586482,
+      "sha256": "a78dfae704e5ca29f18b881b0d298f4bf401093bf33d4ea993dd5728e591c565",
+      "file": "share_zh.jsonl"
+    }
+  ]
+}

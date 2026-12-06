@@ -1,0 +1,19 @@
+416ca8a1ce1caca6d0be941daf3ac918653d526df64b843a46444aa7f5459b17  /tmp/ax620e-conv.nNnSJl.axmodel
+800M
+   Run AxModel:
+         model: /tmp/ax620e-conv.nNnSJl.axmodel
+          type: Full
+          vnpu: Disable
+      affinity: 0b01
+        warmup: 10
+        repeat: 100
+         batch: { auto: 0 }
+   pulsar2 ver: 7.0-patch1 29f4c81a
+    engine ver: 2.10.1s
+      tool ver: 2.5.0a
+      cmm size: 21312 Bytes
+  ---------------------------------------------------------------------------
+  min =   0.200 ms   max =   0.295 ms   avg =   0.206 ms  median =   0.201 ms
+   5% =   0.200 ms   90% =   0.215 ms   95% =   0.238 ms     99% =   0.295 ms
+  ---------------------------------------------------------------------------
+

@@ -1,0 +1,42 @@
+{
+  "downloaded_this_run": 1025956607,
+  "total_received_bytes": 2945880478,
+  "sources": [
+    {
+      "key": "tulu_3",
+      "repo": "allenai/tulu-3-sft-mixture",
+      "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+      "source": "data/train-00003-of-00006.parquet",
+      "size": 162138577,
+      "sha256": "b9e312d1a0e777a3a64450cb89d2e28116ef96b4f85875157deddc811599be79",
+      "file": "tulu_3.parquet"
+    },
+    {
+      "key": "tulu_4",
+      "repo": "allenai/tulu-3-sft-mixture",
+      "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+      "source": "data/train-00004-of-00006.parquet",
+      "size": 149552548,
+      "sha256": "44ddad0bc45d272c4be32bd78a1473c0902e153d42178366414e0532ab29dd27",
+      "file": "tulu_4.parquet"
+    },
+    {
+      "key": "tulu_5",
+      "repo": "allenai/tulu-3-sft-mixture",
+      "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+      "source": "data/train-00005-of-00006.parquet",
+      "size": 116271230,
+      "sha256": "244ec7ec0591fc67553ca0c9f42a0cba2b34a100438369bd323267a93b3b34ca",
+      "file": "tulu_5.parquet"
+    },
+    {
+      "key": "antidoom_prompts",
+      "repo": "LiquidAI/antidoom-mix-v1.0",
+      "revision": "79ff2d479c5e59ea9973a66a7ca9ce8b703f9c7b",
+      "source": "train.jsonl",
+      "size": 597994252,
+      "sha256": "c47c6331bda622f18c36aa95714daccd39afd0686e00da7e3816c62ec99fbe29",
+      "file": "antidoom_prompts.jsonl"
+    }
+  ]
+}

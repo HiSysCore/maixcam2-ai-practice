@@ -1,0 +1,3 @@
+kind,before_bytes,after_bytes,before_stores,after_stores,latency_delta_us,lo95_us,hi95_us,throughput_change_pct
+expand,2330624,2330624,1,0,-866.9275,-869.283,-865.7399999999999,108.05834582568528
+reduce,2330624,2330624,1,0,-761.1795,-762.95,-760.4509999999999,97.30226529439622

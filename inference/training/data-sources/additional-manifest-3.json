@@ -1,0 +1,24 @@
+{
+  "downloaded_this_run": 1088495865,
+  "total_received_bytes": 4034376343,
+  "sources": [
+    {
+      "key": "visual7w_1",
+      "repo": "HuggingFaceM4/the_cauldron",
+      "revision": "847a98a779b1652d65111daf20c972dfcd333605",
+      "source": "visual7w/train-00001-of-00009-5e3f64eae444b78d.parquet",
+      "size": 595442177,
+      "sha256": "7059c06b36864ca9d7293016425a155fc1647810ae4dedbde76bab427997d27a",
+      "file": "visual7w_1.parquet"
+    },
+    {
+      "key": "visual7w_2",
+      "repo": "HuggingFaceM4/the_cauldron",
+      "revision": "847a98a779b1652d65111daf20c972dfcd333605",
+      "source": "visual7w/train-00002-of-00009-7aa0a6e89d4258bf.parquet",
+      "size": 493053688,
+      "sha256": "4ce8de4e3b7bbf921e0a5403985a5286cf32f07b815b5d5e91abeebd3f49eac3",
+      "file": "visual7w_2.parquet"
+    }
+  ]
+}

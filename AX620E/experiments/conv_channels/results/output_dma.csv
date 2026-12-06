@@ -1,0 +1,5 @@
+case,bytes_in_inner_line,stride0,stride1,line_count0,line_count1,wr_ddr,note
+i64_o48,48,48,3072,64,16,1,last DDR write start
+i64_o63,63,63,4032,64,16,1,last DDR write start
+i64_o64,65536,0,0,1,1,1,last DDR write start
+i64_o65,65,65,4160,64,32,1,last DDR write start

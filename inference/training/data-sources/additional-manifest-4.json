@@ -1,0 +1,15 @@
+{
+  "downloaded_this_run": 436529761,
+  "total_received_bytes": 4470906104,
+  "sources": [
+    {
+      "key": "visual7w_3",
+      "repo": "HuggingFaceM4/the_cauldron",
+      "revision": "847a98a779b1652d65111daf20c972dfcd333605",
+      "source": "visual7w/train-00003-of-00009-7305011660423598.parquet",
+      "size": 436529761,
+      "sha256": "7b2f6ead607b7c4b90fdf205fda38d568a5f76e5d5a1edb8deb250657c7d8983",
+      "file": "visual7w_3.parquet"
+    }
+  ]
+}

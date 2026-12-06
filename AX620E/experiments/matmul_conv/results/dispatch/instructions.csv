@@ -1,0 +1,9 @@
+case,lane,start_field,decoded_instruction,occurrences
+m256_k256_n256_dynamic_mm,conv0.Core,compute_start,LDI 002 <= 00000001,4
+m256_k256_n256_dynamic_mm,conv0.Core,load_start,LDI 002 <= 00000002,8
+m256_k256_n256_dynamic_mm,conv1.Core,compute_start,LDI 002 <= 00000001,4
+m256_k256_n256_dynamic_mm,conv1.Core,load_start,LDI 002 <= 00000002,8
+m256_k256_n256_fixed_mm,conv0.Core,compute_start,LDI 002 <= 00000001,12
+m256_k256_n256_fixed_mm,conv0.Core,load_start,LDI 002 <= 00000002,24
+m256_k256_n256_fixed_mm,conv1.Core,compute_start,LDI 002 <= 00000001,12
+m256_k256_n256_fixed_mm,conv1.Core,load_start,LDI 002 <= 00000002,24

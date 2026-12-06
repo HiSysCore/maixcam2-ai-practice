@@ -1,0 +1,33 @@
+{
+  "downloaded_this_run": 934931358,
+  "total_received_bytes": 934931358,
+  "sources": [
+    {
+      "key": "aya_zh",
+      "repo": "CohereLabs/aya_collection_language_split",
+      "revision": "a3af2fde4b4cb5b2775830b11244a1a20b5f004f",
+      "source": "simplified_chinese/train-00000-of-00001.parquet",
+      "size": 804529930,
+      "sha256": "9a2c8138d4360580de72ec10c860cae15d78d6e09246e26b1720a830327d4275",
+      "file": "aya_zh.parquet"
+    },
+    {
+      "key": "aya_zh_general",
+      "repo": "CohereLabs/aya_collection_language_split",
+      "revision": "a3af2fde4b4cb5b2775830b11244a1a20b5f004f",
+      "source": "chinese/train-00000-of-00001.parquet",
+      "size": 27003811,
+      "sha256": "665d8a289f384dc94e7225e775ac0657ccbe3b409479a4500d9b374f927518a6",
+      "file": "aya_zh_general.parquet"
+    },
+    {
+      "key": "aya_zh_validation",
+      "repo": "CohereLabs/aya_collection_language_split",
+      "revision": "a3af2fde4b4cb5b2775830b11244a1a20b5f004f",
+      "source": "simplified_chinese/validation-00000-of-00001.parquet",
+      "size": 103397617,
+      "sha256": "68c8058e794d7ba9d627489044a4848204a3079ceb5196b0bff521e2bf344235",
+      "file": "aya_zh_validation.parquet"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+case,bytes_max,dma_write_bytes,dma_destination_base_byte,swap_allocated_bytes,total_DDR_read_bytes,total_DDR_write_bytes
+h9104_w256_expand_b2518816_d2,2330623,2330624,1076084736,2330624,2340064,4677632
+h9104_w256_reduce_b2518816_d2,2330623,2330624,1073755136,2330624,2340064,2330880

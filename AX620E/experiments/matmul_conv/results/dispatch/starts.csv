@@ -1,0 +1,7 @@
+case,backend_op,conv0_load,conv1_load,conv0_compute,conv1_compute,board_output_matches
+m1024_k256_n256_dynamic_mm,AxQuantizedMatMul,8,8,4,4,True
+m1024_k256_n256_fixed_mm,AxQuantizedFullyConnected,96,96,48,48,True
+m256_k256_n256_dynamic_mm,AxQuantizedMatMul,8,8,4,4,True
+m256_k256_n256_fixed_mm,AxQuantizedFullyConnected,24,24,12,12,True
+m64_k64_n64_dynamic_mm,AxQuantizedMatMul,2,2,1,1,True
+m64_k64_n64_fixed_mm,AxQuantizedFullyConnected,2,2,1,1,True

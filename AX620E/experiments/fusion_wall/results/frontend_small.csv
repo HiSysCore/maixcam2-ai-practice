@@ -1,0 +1,7 @@
+case,conv_jobs,conv_output_zero_points,post_type,has_clip,has_TENG_post_task,ddr_read,ddr_write,swap,p50_us,p95_us,max_rel_l2,samples
+h32_w32_onnx_add_runtime_d1,8,130,AxQuantizedAdd,False,True,263584,131072,0,,,,0
+h32_w32_onnx_add_scalar_d1,8,130,AxQuantizedAdd,False,True,132576,131072,0,,,,0
+h32_w32_onnx_conv_d1,2,130,,False,False,132416,131072,0,,,,0
+h32_w32_onnx_relu_d1,2,0,,False,False,132416,131072,0,,,,0
+h32_w32_onnx_relu_reshape_d1,2,130,AxClip,True,True,132448,131072,0,,,,0
+h32_w32_onnx_silu_d1,8,130,AxQuantizedSilu,False,True,133056,131072,0,,,,0

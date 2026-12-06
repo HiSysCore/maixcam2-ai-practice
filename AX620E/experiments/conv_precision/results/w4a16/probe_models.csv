@@ -1,0 +1,9 @@
+case,act,model_weight,h,w,c,depth,macs,trace_lanes,teng_weight_buffers,act_modes,weight_modes,conv_starts,trace_conv_lane_cycles,max_abs,relative_l2,status,board_match,ddr_read_bytes,ddr_write_bytes,swap_bytes,param_bytes,board_p50_us,board_p95_us,samples
+h4_w16_c32_bf16_bf16_d1,BF16,BF16,4,16,32,1,65536,teng0,FP32,,,0,0,0.5,0.004200400118199062,verified,yes,8384,4096,0,8464,57.789,71.90564999999997,240
+h4_w16_c32_bf16_s4_d1,BF16,S4,4,16,32,1,65536,teng0,FP32,,,0,0,0.5,0.004200400118199062,verified,yes,8384,4096,0,8464,57.789,68.4328,240
+h4_w16_c32_fp16_fp16_d1,FP16,FP16,4,16,32,1,65536,teng0,FP32,,,0,0,0.0,0.0,verified,yes,8384,4096,0,8464,57.852000000000004,69.49974999999999,240
+h4_w16_c32_fp16_s4_d1,FP16,S4,4,16,32,1,65536,teng0,FP32,,,0,0,0.0,0.0,verified,yes,8384,4096,0,8464,57.539500000000004,65.50184999999999,240
+h4_w16_c32_s16_s4_d1,S16,S4,4,16,32,1,65536,conv0;conv1,,3,1,2,250,0.0,0.0,verified,yes,4928,4096,0,5008,46.706500000000005,51.9685,240
+h4_w16_c32_s16_s8_d1,S16,S8,4,16,32,1,65536,conv0;conv1,,3,2,2,250,0.0,0.0,verified,yes,5440,4096,0,5520,46.707,53.72475,240
+h4_w16_c32_u16_s4_d1,U16,S4,4,16,32,1,65536,conv0;conv1,,3,1,2,250,0.0,0.0,verified,yes,4928,4096,0,5008,46.457,49.2153,240
+h4_w16_c32_u16_s8_d1,U16,S8,4,16,32,1,65536,conv0;conv1,,3,2,2,250,0.0,0.0,verified,yes,5440,4096,0,5520,46.749,55.75425,240
