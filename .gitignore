@@ -22,7 +22,5 @@ maixcam2-qwen35-2b/app/bin/
 maixcam2-qwen35-2b/app/model/tokenizer.json
 maixcam2-qwen35-2b/app/model/chat_template.jinja
 
-!AX620E/graphs/**/*.onnx
-!AX620E/experiments/evidence/*.log
 !maixcam2-qwen35-2b/graphs/**/*.onnx
 !maixcam2-qwen35-2b/compat/v1.1.3/vocab_rerank_t4_128.axmodel

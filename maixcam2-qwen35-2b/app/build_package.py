@@ -53,7 +53,7 @@ def main():
     with ZipFile(output, "w", ZIP_DEFLATED) as package:
         for name in FILES:
             package.write(ROOT / name, f"{APP_ID}/{name}")
-        package.write(PROJECT_ROOT / "LICENSE", f"{APP_ID}/LICENSE")
+        package.write(PROJECT_ROOT.parent / "LICENSE", f"{APP_ID}/LICENSE")
         package.write(PROJECT_ROOT / "NOTICE", f"{APP_ID}/NOTICE")
         package.write(args.tokenizer_dir / "LICENSE", f"{APP_ID}/model/LICENSE-Qwen3.5-2B")
     with ZipFile(output) as package:
