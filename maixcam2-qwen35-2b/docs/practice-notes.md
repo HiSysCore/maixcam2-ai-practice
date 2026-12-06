@@ -8,7 +8,7 @@
 
 ## 算子与调度优化
 
-[AX620E 微基准](../../AX620E/README.md) · [推理运行时](../qwen-2b-inference/runtime/)
+[AX620E 微基准](../../AX620E/experiments/) · [推理运行时](../qwen-2b-inference/runtime/)
 
 ## 模型量化
 
