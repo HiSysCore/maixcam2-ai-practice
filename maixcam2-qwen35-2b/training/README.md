@@ -13,6 +13,6 @@
 
 图文数据的清洗脚本是 [初始语料准备](qwen35_prepare_language_data.py) 和 [扩量语料准备](qwen35_prepare_50k_corpus.py)。[下载清单](data-sources/) 记录原始文件名、数据集仓库、revision 和校验值，分别对应初始文本、初始视觉与扩量数据。文本训练使用 Aya、Tülu 3 SFT、ShareGPT、UltraChat 与 OASST2 等公开数据，视觉训练使用 The Cauldron 的 Visual7W 子集。AntiDoom 样本用于生成压力评测。
 
-训练程序接收本地 JSONL，文本记录含 prompt 和 answer，视觉记录另含相对于数据目录的 image 路径。逐层 MLP QAT 的输入另含 GSM8K 题目和已生成的 token 轨迹，入口支持直接使用项目发布的逐层 MLP 校准产物启动尺度训练。命令见 [量化复现](../../docs/reproduce.md#重新训练量化尺度)。
+训练程序接收本地 JSONL，文本记录含 prompt 和 answer，视觉记录另含相对于数据目录的 image 路径。逐层 MLP QAT 的输入另含 GSM8K 题目和已生成的 token 轨迹，入口支持直接使用项目发布的逐层 MLP 校准产物启动尺度训练。命令见 [量化复现](../docs/reproduce.md#重新训练量化尺度)。
 
 [原始 Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) · [GSM8K](https://huggingface.co/datasets/openai/gsm8k) · [Visual7W 下载来源](https://huggingface.co/datasets/HuggingFaceM4/the_cauldron)

@@ -57,7 +57,7 @@ R = 有效 MAC/周期 = Δ层数 × M × K × N / (Δt_µs × 800)
 ```bash
 repo=$(git rev-parse --show-toplevel)
 lab="$repo/AX620E/experiments/conv_precision"
-py="$repo/maixcam2-qwen35-2b/qwen-2b-inference/compiler/pulsar-python"
+py="$repo/maixcam2-qwen35-2b/compiler/pulsar-python"
 work=$(mktemp -d)
 "$py" "$lab/prepare.py" "$work/main" --sweep \
   --modes s8_s8 u8_s8 u8_u8 s4_s4_cast u4_s4_cast u8_s4 bf16 fp32

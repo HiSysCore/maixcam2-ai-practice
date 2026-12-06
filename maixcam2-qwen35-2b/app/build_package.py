@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parent
-REPOSITORY_ROOT = ROOT.parents[1]
+PROJECT_ROOT = ROOT.parent
 APP_ID = "qwen_chat"
 FILES = (
     "app.yaml", "main.py", "engine.py", "repeat_profile.py", "web_server.py",
@@ -53,8 +53,8 @@ def main():
     with ZipFile(output, "w", ZIP_DEFLATED) as package:
         for name in FILES:
             package.write(ROOT / name, f"{APP_ID}/{name}")
-        package.write(REPOSITORY_ROOT / "LICENSE", f"{APP_ID}/LICENSE")
-        package.write(REPOSITORY_ROOT / "NOTICE", f"{APP_ID}/NOTICE")
+        package.write(PROJECT_ROOT / "LICENSE", f"{APP_ID}/LICENSE")
+        package.write(PROJECT_ROOT / "NOTICE", f"{APP_ID}/NOTICE")
         package.write(args.tokenizer_dir / "LICENSE", f"{APP_ID}/model/LICENSE-Qwen3.5-2B")
     with ZipFile(output) as package:
         if package.testzip() is not None:

@@ -69,9 +69,9 @@ ICB/OCB 是已解码的通道块，不是原图的通道数。`63` 来自对齐�
 ```bash
 repo=$(git rev-parse --show-toplevel)
 lab="$repo/AX620E/experiments/conv_mac"
-py="$repo/maixcam2-qwen35-2b/qwen-2b-inference/compiler/pulsar-python"
+py="$repo/maixcam2-qwen35-2b/compiler/pulsar-python"
 sdk="$HOME/toolchains/pulsar2/qwen35-maixcam2-runtime"
-runtime="$repo/maixcam2-qwen35-2b/qwen-2b-inference/runtime"
+runtime="$repo/maixcam2-qwen35-2b/runtime"
 work=$(mktemp -d)
 
 "$sdk"/arm-gnu-toolchain*/bin/aarch64-none-linux-gnu-g++ -O2 -std=c++17 \
