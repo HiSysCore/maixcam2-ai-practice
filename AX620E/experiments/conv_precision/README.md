@@ -55,8 +55,9 @@ R = 有效 MAC/周期 = Δ层数 × M × K × N / (Δt_µs × 800)
 复用 [上一轮的 ARM bench 交叉编译命令](../conv_mac/README.md)，**从当前 `experiments/vector_width/bench.cpp` 重新编译**，需要支持写出第二组输入的 `check_y.bin`。
 
 ```bash
-lab="$HOME/myProject/edgecompute/AX620E/experiments/conv_precision"
-py="$HOME/toolchains/pulsar2/qwen35-2b-ax620e-local/pulsar-python"
+repo=$(git rev-parse --show-toplevel)
+lab="$repo/AX620E/experiments/conv_precision"
+py="$repo/maixcam2-qwen35-2b/qwen-2b-inference/compiler/pulsar-python"
 work=$(mktemp -d)
 "$py" "$lab/prepare.py" "$work/main" --sweep \
   --modes s8_s8 u8_s8 u8_u8 s4_s4_cast u4_s4_cast u8_s4 bf16 fp32

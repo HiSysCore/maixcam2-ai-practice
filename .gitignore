@@ -13,16 +13,16 @@ outputs/
 *.onnx
 *.pt
 *.safetensors
-!inference/calibration/attention-scales-step-43200.safetensors
+!maixcam2-qwen35-2b/qwen-2b-inference/calibration/attention-scales-step-43200.safetensors
 *.tar
 *.tar.gz
 *.tar.zst
 *.zip
-inference/app/bin/
-inference/app/model/tokenizer.json
-inference/app/model/chat_template.jinja
+maixcam2-qwen35-2b/qwen-2b-inference/app/bin/
+maixcam2-qwen35-2b/qwen-2b-inference/app/model/tokenizer.json
+maixcam2-qwen35-2b/qwen-2b-inference/app/model/chat_template.jinja
 
 !AX620E/graphs/**/*.onnx
 !AX620E/experiments/evidence/*.log
-!inference/graphs/**/*.onnx
-!inference/compat/v1.1.3/vocab_rerank_t4_128.axmodel
+!maixcam2-qwen35-2b/qwen-2b-inference/graphs/**/*.onnx
+!maixcam2-qwen35-2b/qwen-2b-inference/compat/v1.1.3/vocab_rerank_t4_128.axmodel

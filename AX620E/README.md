@@ -69,7 +69,7 @@ Neutron v4 有一个物理 NPU Core。CONV 执行卷积，TENG 执行张量或�
 project="$PWD/AX620E"
 export QWEN35_PULSAR2_PACKAGE=/path/to/ax_pulsar2_7.0_patch1_lite_package
 pulsar="${PULSAR2:-$QWEN35_PULSAR2_PACKAGE/bin/pulsar2}"
-py="$project/../inference/compiler/pulsar-python"
+py="$PWD/maixcam2-qwen35-2b/qwen-2b-inference/compiler/pulsar-python"
 cd "$(mktemp -d)"
 "$pulsar" version
 "$py" "$project/experiments/prepare.py"

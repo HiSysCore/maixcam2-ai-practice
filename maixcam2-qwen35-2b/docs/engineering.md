@@ -8,9 +8,9 @@ Qwen3.5-2B 的文本部分有 **24 层**，其中 **18 层 Gated DeltaNet** 和 
 
 ## Gated DeltaNet 和分块预填充
 
-AX620E 的 Pulsar2 后端在 GDN 衰减图上遇到了 `lut_float` 的指数算子兼容问题。[指数改写](../inference/compiler/native_poly.py)把 GDN 的负指数输入限幅到 `[-16, 0]`，先对缩小后的输入用多项式近似，再通过六次平方恢复范围。它只匹配 GDN 中对应的指数节点。
+AX620E 的 Pulsar2 后端在 GDN 衰减图上遇到了 `lut_float` 的指数算子兼容问题。[指数改写](../qwen-2b-inference/compiler/native_poly.py)把 GDN 的负指数输入限幅到 `[-16, 0]`，先对缩小后的输入用多项式近似，再通过六次平方恢复范围。它只匹配 GDN 中对应的指数节点。
 
-[分块图](../inference/compiler/speed_goal/block_gdn.py)把四个位置的更新组织成可暂存的递推向量和系数。验证接受草稿时，[运行器](../inference/runtime/speculative.cpp)只提交接受的前缀，并管理完整注意力的 KV 缓存和 GDN 的卷积、递推状态。累积的递推更新可以由 [CPU FP32 路径](../inference/runtime/gdn_materialize.hpp)物化。板端保留 NPU 运行的主要权重投影。
+[分块图](../qwen-2b-inference/compiler/speed_goal/block_gdn.py)把四个位置的更新组织成可暂存的递推向量和系数。验证接受草稿时，[运行器](../qwen-2b-inference/runtime/speculative.cpp)只提交接受的前缀，并管理完整注意力的 KV 缓存和 GDN 的卷积、递推状态。累积的递推更新可以由 [CPU FP32 路径](../qwen-2b-inference/runtime/gdn_materialize.hpp)物化。板端保留 NPU 运行的主要权重投影。
 
 预填充循环逐个处理四位置区块，包括末尾不足四位置的块。图像占位符由 64 个视觉向量替换，并在完整注意力层使用三轴 M-RoPE 位置。单位置 MTP 模型也能接收后续文本的位置。
 

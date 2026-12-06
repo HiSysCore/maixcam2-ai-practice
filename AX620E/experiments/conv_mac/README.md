@@ -64,11 +64,14 @@ ICB/OCB 是已解码的通道块，不是原图的通道数。`63` 来自对齐�
 
 三批实验分别验证 118、18、64 个模型，合计记录 **48,960 次**实板同步推理。每组实板随机顺序切换已加载模型，两批各 24 轮，切换后预热 2 次并记录 5 次同步推理。链差和相邻边界先在每轮取中位数再配对；区间对两批分别按轮有放回抽样。这些时间不含模型文件加载或输出拷贝。每个 axmodel 都独立做整数参考、模拟器输出及实板输出的逐字节复核；微码与 trace 只用于说明配置和估算来源。
 
+在仓库内执行。先设置 `QWEN35_PULSAR2_PACKAGE`，并将 `pulsar2` 加入 `PATH` 或用 `PULSAR2` 指定启动器。[工具链配置](../../README.md#本机复现)
+
 ```bash
-lab="$HOME/myProject/edgecompute/AX620E/experiments/conv_mac"
-py="$HOME/toolchains/pulsar2/qwen35-2b-ax620e-local/pulsar-python"
+repo=$(git rev-parse --show-toplevel)
+lab="$repo/AX620E/experiments/conv_mac"
+py="$repo/maixcam2-qwen35-2b/qwen-2b-inference/compiler/pulsar-python"
 sdk="$HOME/toolchains/pulsar2/qwen35-maixcam2-runtime"
-runtime="$HOME/myProject/edgecompute/maixcam2-qwen35-2b/runtime"
+runtime="$repo/maixcam2-qwen35-2b/qwen-2b-inference/runtime"
 work=$(mktemp -d)
 
 "$sdk"/arm-gnu-toolchain*/bin/aarch64-none-linux-gnu-g++ -O2 -std=c++17 \

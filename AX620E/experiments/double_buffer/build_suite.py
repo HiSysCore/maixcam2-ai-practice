@@ -17,7 +17,10 @@ import onnx
 from onnx import TensorProto, helper, numpy_helper
 
 PULSAR_CLI = os.environ.get("PULSAR2", "pulsar2")
-PULSAR_PY = os.environ.get("PULSAR_PY", str(Path(__file__).resolve().parents[3] / "inference/compiler/pulsar-python"))
+PULSAR_PY = os.environ.get(
+    "PULSAR_PY",
+    str(Path(__file__).resolve().parents[3] / "maixcam2-qwen35-2b/qwen-2b-inference/compiler/pulsar-python"),
+)
 CLEAN_ENV = {k: v for k, v in os.environ.items() if k != "LD_LIBRARY_PATH"}
 
 

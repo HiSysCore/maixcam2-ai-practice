@@ -15,8 +15,8 @@
 
 GDN 文件是适配阶段的独立实验图。部署中的四阶 FP32 指数展开写在 [Pulsar2 建图规则](../compiler/native_poly.py)，分块递推写在 [block_gdn.py](../compiler/speed_goal/block_gdn.py)。视觉 patch 图来自 [单帧视觉导出](../app/export_vision.py)。在生成校准样本后，可以用 [视觉编译配置](../app/vision_build.json) 构建 patch 的 AXModel。详见 [编译流程](../../docs/reproduce.md)。
 
-用装有 ONNX 的 Python 检查图结构：
+在 [Qwen 工程根目录](../../) 用装有 ONNX 的 Python 检查图结构。
 
 ```bash
-python3 -c 'import onnx; onnx.checker.check_model("inference/graphs/vision/patch-256.onnx")'
+python3 -c 'import onnx; onnx.checker.check_model("qwen-2b-inference/graphs/vision/patch-256.onnx")'
 ```

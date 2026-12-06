@@ -4,7 +4,7 @@
 
 目标设备为 4 GB MaixCAM2，安装适用的 MaixPy 固件，并连接与电脑同一局域网。应用可读取固件中的 `/root/models/sensevoice-maixcam2` 完成离线语音识别。
 
-从仓库根目录下载 v1.1.3 的应用包和三个板端模型包。安装还使用仓库中的 [P4 候选精排模型](../inference/compat/v1.1.3/vocab_rerank_t4_128.axmodel)。它对应应用的每位置 32 候选配置。
+在 [Qwen 工程根目录](../) 下载 v1.1.3 的应用包和三个板端模型包。安装还使用仓库中的 [P4 候选精排模型](../qwen-2b-inference/compat/v1.1.3/vocab_rerank_t4_128.axmodel)。它对应应用的每位置 32 候选配置。
 
 ```bash
 mkdir -p release
@@ -20,7 +20,7 @@ gh release download v1.1.3 --repo HiSysCore/maixcam2-ai-practice --dir release \
 ```bash
 scp release/qwen_chat_v1.1.3.zip release/qwen35-2b-ax620e-text.tar.gz \
   release/qwen35-2b-embedding.tar.gz release/qwen35-2b-vision256.tar.gz \
-  inference/compat/v1.1.3/vocab_rerank_t4_128.axmodel root@"$BOARD_IP":/root/
+  qwen-2b-inference/compat/v1.1.3/vocab_rerank_t4_128.axmodel root@"$BOARD_IP":/root/
 ssh root@"$BOARD_IP" 'mkdir -p /root/qwen35-2b-eval &&
   for bundle in /root/qwen35-2b-ax620e-text.tar.gz /root/qwen35-2b-embedding.tar.gz /root/qwen35-2b-vision256.tar.gz; do
     tar -xzf "$bundle" -C /root/qwen35-2b-eval || exit 1
@@ -29,11 +29,11 @@ ssh root@"$BOARD_IP" 'mkdir -p /root/qwen35-2b-eval &&
   app_store_cli install /root/qwen_chat_v1.1.3.zip'
 ```
 
-打开设备桌面的 **Qwen Chat**。在空白对话点击 **网址** 后，可以从 `inference/` 运行 `python3 scripts/benchmark-chat.py "$CHAT_URL"`。屏幕显示的地址赋给 `CHAT_URL`。
+打开设备桌面的 **Qwen Chat**。在空白对话点击 **网址** 后，可以从 `qwen-2b-inference/` 运行 `python3 scripts/benchmark-chat.py "$CHAT_URL"`。屏幕显示的地址赋给 `CHAT_URL`。
 
 ## 交叉编译应用
 
-下面的源码命令在仓库的 [inference 目录](../inference/) 中执行。
+下面的源码命令在仓库的 [qwen-2b-inference 目录](../qwen-2b-inference/) 中执行。
 
 使用 AX630C 的 AArch64 MSP，目录中应有 `include/` 与 `lib/`。本项目使用 Arm GNU Toolchain 11.3.rel1，板端执行时加载固件 `/opt/lib` 中的 AXERA 动态库。
 
