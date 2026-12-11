@@ -2,7 +2,7 @@
 
 本目录存放面向 **MaixCAM2（板端芯片 `AX630C_CHIP`，设备树 `axera,ax620e`）** 的 NPU 微基准实验程序、微码/Trace 审计脚本与实测数据。所有硬件参数结论均经 **MaixCAM2 实板计时 + 模拟器微码回放 + 独立数值参考逐字节校验** 交叉验证。
 
-> **状态**：持续更新中（Ongoing）。下文汇总截至目前（11 项已完成实验）测得的 NPU 微架构参数与 Pulsar2 编译器特性，后续新增实验将同步补充至本表与 `experiments/`。
+> **状态**：持续更新中（Ongoing）。下文汇总截至目前（12 项已完成实验）测得的 NPU 微架构参数与 Pulsar2 编译器特性，后续新增实验将同步补充至本表与 `experiments/`。
 
 ---
 
@@ -71,7 +71,7 @@
 |---|---|---|---|
 | **局部空间宽度 $W_{\text{tile}}$** | 按局部块计费 | **8 列一档** | `1×1`（`8+8→8+9`）与 `3×3`（`8→9, 16→17, 24→25` 均增 ~22.9 µs）独立复现 |
 | **归约输入通道 $C_{\text{in}}$（$K$）** | `ICB = 16` 通道/块 | **32 通道一档**；$K = 576 \to 577$ 触发 Split-K | 增加 $K$ 拉长单任务累加轮次；Split-K 在 OCM 写回 **4 B/元素**部分和并读回累加 |
-| **输出通道 $C_{\text{out}}$（$N$）** | `OCB = 8` 通道/块 | 典型单任务 **32 槽**（`OCB=4`） | 增加 $N$ 主要向 `conv0/conv1` 多发任务；`Cout=63→64` 因写回从跨步变连续整层快 **2.05×** |
+| **输出通道 $C_{\text{out}}$（$N$）** | `OCB = 8` 通道/块 | 单任务至多 **4 个 OCB（32 槽）**；跨 32/64/96 多发任务 | 尾块仅 1 OCB 仍按整档计费；固定 I/O 拆成两次发射实板慢 `+6.1–21.8 µs`（[conv_issue_width](experiments/conv_issue_width/README.md)）；`Cout=63→64` 因写回连续快 **2.05×** |
 | **单任务周期成本模型（`1×1`）** | — | $63 + 8 \cdot H_{\text{tile}} \cdot \lceil W_{\text{tile}}/8 \rceil \cdot \lceil \text{ICB}/2 \rceil \cdot \lceil \text{OCB}/4 \rceil$ | 满槽对应单队列 **1024 MAC/周期**（与 `8(W) × 16(Cin) × 8(Cout)` 等效吞吐一致） |
 
 - **严谨边界**：单引擎 1024 INT8 MAC/800 MHz 参考周期已由实板证实，但其物理实现究竟是“1024 MAC @ 800 MHz”还是“512 MAC @ 1.6 GHz 高频复用”，以及乘法器物理拓扑（脉动阵列 vs 点积树），仍需硬件本地时钟计数器进一步验证。
@@ -128,6 +128,7 @@ Pulsar2 **能自动生成基于 OCM 的 2 槽乒乓与 4–5 槽环形缓冲**�
 | CONV 粒度 | [conv_channels](experiments/conv_channels/README.md) | `Cin × Cout` 10×10 扫描、微码 `16/8` 编码与 `63→64` 跨步写回 |
 | CONV 粒度 | [conv_spatial](experiments/conv_spatial/README.md) | 空间局部宽 8 列台阶与等计算量形状对照 |
 | CONV 粒度 | [conv_mac](experiments/conv_mac/README.md) | 归约轴/输出轴分离、Split-K `576→577` 边界、`3×3` 8 列复现与成本模型 |
+| CONV 粒度 | [conv_issue_width](experiments/conv_issue_width/README.md) | 单队列 `Cin`/`Cout` 发射与归约计费粒度（2 ICB / 4 OCB）及固定 I/O 拆分对照 |
 | CONV 算力 | [conv_precision](experiments/conv_precision/README.md) | W8A8 / W4A8 / W4A4 / BF16 / FP32 与 [W4A16](experiments/conv_precision/W4A16.md) 实板吞吐 |
 | CONV 双核 | [conv_dual_queue](experiments/conv_dual_queue/README.md) | `both` / `conv0_only` / `conv1_only` 队列隔离实板验证（1.998× 加速） |
 | 片上 OCM | [ocm_watermark](experiments/ocm_watermark/README.md) | OCM 2.223 MiB 溢写悬崖与 32 B 预算夹逼实验 |
