@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="2350" viewBox="0 0 1520 2350" role="img" aria-labelledby="title desc">
+<title id="title">Qwen3.5-2B · Decode 一轮</title>
+<desc id="desc">MaixCAM2 Qwen Chat 的单轮推测解码。MTP 自回归提出三个草稿，主模型一次处理上轮锚点及三个草稿，逐行给出下一 token。匹配最长连续前缀后提交，最多新输出四个 token。</desc>
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 11 10" refX="10.5" refY="5" markerWidth="11" markerHeight="10" orient="auto">
+    <path d="M0 0 L11 5 L0 10 Z" fill="#46556a"/>
+  </marker>
+  <marker id="arrow-side" markerUnits="userSpaceOnUse" viewBox="0 0 11 10" refX="10.5" refY="5" markerWidth="11" markerHeight="10" orient="auto">
+    <path d="M0 0 L11 5 L0 10 Z" fill="#16647d"/>
+  </marker>
+  <style>
+    text { font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",Arial,sans-serif; fill:#142131; }
+    .heading { font-weight:700; }
+    .label { font-weight:600; }
+    .muted { fill:#475568; }
+    .side-label { fill:#12566c; }
+    .edge { fill:#394b5f; stroke:#fff; stroke-width:5; paint-order:stroke; stroke-linejoin:round; }
+    .edge.side-label { fill:#12566c; }
+    .source { fill:#165b77; }
+    .node { fill:#fff; stroke:#23384d; stroke-width:1.85; }
+    .featured { fill:#edf7fa; stroke:#16647d; }
+    .expanded { fill:#f7f2fb; stroke:#6e3e96; }
+    .frame { fill:#fff; stroke:#cbd5df; stroke-width:1.2; }
+    .subframe { fill:#f6fafc; stroke:#a6c0cd; stroke-width:1.4; }
+    .wire { fill:none; stroke:#46556a; stroke-width:1.85; stroke-linejoin:round; stroke-linecap:round; }
+    .side { stroke:#16647d; }
+    .skip { stroke-dasharray:7 5; }
+    .rule { stroke:#cbd5df; stroke-width:1.2; }
+    a:hover text.source, a:focus text.source { text-decoration:underline; }
+    a:hover .node, a:focus .node { stroke-width:2.8; }
+  </style>
+</defs>
+<rect width="1520" height="2350" fill="#fff"/>
+<a href="qwen35-2b-original-operators.svg#title">
+<text x="64" y="32" class="source" font-size="17" text-anchor="start">↖ Qwen3.5-2B 原版主图</text>
+</a>
+<text x="64" y="81" class="heading" font-size="40" text-anchor="start">Qwen3.5-2B · Decode 一轮</text>
+<text x="64" y="119" class="muted" font-size="20" text-anchor="start">MaixCAM2 Qwen Chat v1.1.3 · 原生 MTP，三草稿、四位置验证</text>
+<rect class="node" x="1094" y="96" width="27" height="24"/>
+<text x="1133" y="116" class="muted" font-size="16" text-anchor="start">复合算子</text>
+<circle class="node" cx="1290" cy="108" r="15"/>
+<text x="1290" y="113.44" class="label" font-size="16" text-anchor="middle">+</text>
+<text x="1318" y="116" class="muted" font-size="16" text-anchor="start">基础运算</text>
+<g id="propose">
+<rect class="frame" x="64" y="145" width="1392" height="376"/>
+<text x="84" y="185" class="heading" font-size="26" text-anchor="start">MTP 自回归地提出三个草稿</text>
+<text x="84" y="215" class="muted" font-size="17" text-anchor="start">每次得到一个草稿隐藏状态 m，再由草稿词表头从该状态选出一个 token。</text>
+</g>
+<path class="wire" d="M267 296 H322" marker-end="url(#arrow)"/>
+<path class="wire" d="M534 296 H659" marker-end="url(#arrow)"/>
+<path class="wire" d="M879 296 H1003" marker-end="url(#arrow)"/>
+<path class="wire" d="M1223 296 H1310" marker-end="url(#arrow)"/>
+<path class="wire side" d="M286 296 V401 H576 V425" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M566 296 V373 H700 V425" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M920 296 V373 H826 V425" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M1310 296 V401 H957 V425" marker-end="url(#arrow-side)"/>
+<circle cx="286" cy="296" r="3.4" fill="#16647d"/>
+<circle cx="566" cy="296" r="3.4" fill="#16647d"/>
+<circle cx="920" cy="296" r="3.4" fill="#16647d"/>
+<circle cx="1310" cy="296" r="3.4" fill="#16647d"/>
+<text x="175" y="289" class="label" font-size="24" text-anchor="middle">h₋₁, a</text>
+<text x="175" y="319" class="muted" font-size="16" text-anchor="middle">主模型的末状态、锚 token</text>
+<text x="86" y="451" class="muted" font-size="16" text-anchor="start">a 已由上轮或 Prefill 输出。</text>
+<text x="86" y="475" class="muted" font-size="16" text-anchor="start">主模型本轮从 a 开始读入。</text>
+<a href="#mtp-unit"><title>查看 首草稿单元</title>
+<rect class="node featured" x="322" y="258" width="212" height="76"/>
+<text x="428.0" y="293.0" class="label" font-size="21" text-anchor="middle">首草稿单元</text>
+<text x="428.0" y="317.0" class="muted" font-size="16" text-anchor="middle">MTP + 首草稿词表头</text>
+</a>
+<a href="#mtp-unit"><title>查看 续草稿单元</title>
+<rect class="node featured" x="659" y="258" width="220" height="76"/>
+<text x="769.0" y="293.0" class="label" font-size="21" text-anchor="middle">续草稿单元</text>
+<text x="769.0" y="317.0" class="muted" font-size="16" text-anchor="middle">MTP + 续草稿词表头</text>
+</a>
+<a href="#mtp-unit"><title>查看 续草稿单元</title>
+<rect class="node featured" x="1003" y="258" width="220" height="76"/>
+<text x="1113.0" y="293.0" class="label" font-size="21" text-anchor="middle">续草稿单元</text>
+<text x="1113.0" y="317.0" class="muted" font-size="16" text-anchor="middle">沿用第 2 次的模型</text>
+</a>
+<text x="597" y="283" class="edge" font-size="19" text-anchor="middle">m₁, d₁</text>
+<text x="941" y="283" class="edge" font-size="19" text-anchor="middle">m₂, d₂</text>
+<text x="1266" y="283" class="edge" font-size="19" text-anchor="middle">m₃, d₃</text>
+<text x="333" y="393" class="edge side-label" font-size="17" text-anchor="start">a</text>
+<text x="573" y="361" class="edge side-label" font-size="17" text-anchor="start">d₁</text>
+<text x="894" y="361" class="edge side-label" font-size="17" text-anchor="start">d₂</text>
+<text x="1231" y="393" class="edge side-label" font-size="17" text-anchor="start">d₃</text>
+<a href="#verify"><title>查看 组装四个输入位置 [a, d₁, d₂, d₃]</title>
+<rect class="node expanded" x="486" y="425" width="550" height="66"/>
+<text x="761.0" y="455.0" class="label" font-size="22" text-anchor="middle">组装四个输入位置 [a, d₁, d₂, d₃]</text>
+<text x="761.0" y="479.0" class="muted" font-size="16" text-anchor="middle">一起送入主模型 P4 验证 →</text>
+</a>
+<text x="1082" y="467" class="muted" font-size="16" text-anchor="start">图示为预算充足的完整三草稿轮次。</text>
+<g id="mtp-unit">
+<rect class="frame" x="64" y="541" width="1392" height="621"/>
+<text x="84" y="581" class="heading" font-size="26" text-anchor="start">展开一次 MTP 单元</text>
+<text x="84" y="611" class="muted" font-size="17" text-anchor="start">把前一位置的隐藏向量 h 与当前位置 token u 配对。下一次调用使用当前输出的 m 与 d。</text>
+</g>
+<path class="wire" d="M192 665 H216" marker-end="url(#arrow)"/>
+<path class="wire" d="M382 665 H425" marker-end="url(#arrow)"/>
+<path class="wire" d="M211 780 H425" marker-end="url(#arrow)"/>
+<path class="wire" d="M585 665 H616 V697 H637" marker-end="url(#arrow)"/>
+<path class="wire" d="M585 780 H616 V727 H637" marker-end="url(#arrow)"/>
+<path class="wire" d="M790 712 H825" marker-end="url(#arrow)"/>
+<path class="wire" d="M981 712 H1019" marker-end="url(#arrow)"/>
+<path class="wire" d="M1214 712 H1253" marker-end="url(#arrow)"/>
+<path class="wire" d="M1343 747 V808 H1264 V839" marker-end="url(#arrow)"/>
+<path class="wire" d="M1144 873 H1086" marker-end="url(#arrow)"/>
+<path class="wire side skip" d="M1117 651 V677" marker-end="url(#arrow-side)"/>
+<path class="wire side skip" d="M1117 747 V775" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M1264 808 H1072" marker-end="url(#arrow-side)"/>
+<circle cx="1264" cy="808" r="3.4" fill="#16647d"/>
+<text x="144" y="657" class="label" font-size="19" text-anchor="middle">当前 token u</text>
+<text x="144" y="679" class="muted" font-size="16" text-anchor="middle">a、d₁ 或 d₂</text>
+<text x="151" y="772" class="label" font-size="19" text-anchor="middle">隐藏向量 h</text>
+<text x="151" y="795" class="muted" font-size="16" text-anchor="middle">h₋₁、m₁ 或 m₂</text>
+<rect class="node" x="216" y="632" width="166" height="66"/>
+<text x="299.0" y="662.0" class="label" font-size="20" text-anchor="middle">查共享嵌入</text>
+<text x="299.0" y="686.0" class="muted" font-size="16" text-anchor="middle">E(u) · 2048 维</text>
+<rect class="node" x="425" y="632" width="160" height="66"/>
+<text x="505.0" y="662.0" class="label" font-size="21" text-anchor="middle">RMSNorm</text>
+<text x="505.0" y="686.0" class="muted" font-size="16" text-anchor="middle">归一化 E(u)</text>
+<rect class="node" x="425" y="747" width="160" height="66"/>
+<text x="505.0" y="777.0" class="label" font-size="21" text-anchor="middle">RMSNorm</text>
+<text x="505.0" y="801.0" class="muted" font-size="16" text-anchor="middle">归一化 h</text>
+<rect class="node" x="637" y="677" width="153" height="70"/>
+<text x="713.5" y="709.0" class="label" font-size="21" text-anchor="middle">Concat</text>
+<text x="713.5" y="733.0" class="muted" font-size="14" text-anchor="middle">按 [E, h] 拼成 4096 维</text>
+<rect class="node" x="825" y="677" width="156" height="70"/>
+<text x="903.0" y="709.0" class="label" font-size="21" text-anchor="middle">MTP · fc</text>
+<text x="903.0" y="733.0" class="muted" font-size="16" text-anchor="middle">4096 → 2048</text>
+<a href="#mtp-block"><title>查看 MTP 解码块</title>
+<rect class="node expanded" x="1019" y="677" width="195" height="70"/>
+<text x="1116.5" y="709.0" class="label" font-size="20" text-anchor="middle">MTP 解码块</text>
+<text x="1116.5" y="733.0" class="muted" font-size="16" text-anchor="middle">一层完整注意力 + MLP</text>
+</a>
+<rect class="node" x="1253" y="677" width="179" height="70"/>
+<text x="1342.5" y="709.0" class="label" font-size="19" text-anchor="middle">输出 RMSNorm</text>
+<text x="1342.5" y="733.0" class="muted" font-size="16" text-anchor="middle">草稿隐藏向量 m</text>
+<text x="1117" y="643" class="side-label" font-size="16" text-anchor="middle">MTP 自己的 KV 缓存</text>
+<text x="1117" y="795" class="side-label" font-size="16" text-anchor="middle">暂存本次 KV</text>
+<text x="1054" y="815" class="side-label" font-size="18" text-anchor="end">m · 下一次的隐藏输入</text>
+<rect class="node featured" x="1144" y="839" width="240" height="68"/>
+<text x="1264.0" y="870.0" class="label" font-size="20" text-anchor="middle">草稿词表头与选 ID</text>
+<text x="1264.0" y="894.0" class="muted" font-size="16" text-anchor="middle">粗筛、BF16 精排</text>
+<text x="1071" y="879" class="label" font-size="18" text-anchor="end">d · 下一次的 token 输入</text>
+<g id="mtp-block">
+<rect class="subframe" x="84" y="930" width="1352" height="207"/>
+<text x="103" y="966" class="heading" font-size="21" text-anchor="start">MTP 解码块的两次残差</text>
+<path class="wire" d="M161 1027 H201" marker-end="url(#arrow)"/>
+<path class="wire" d="M348 1027 H384" marker-end="url(#arrow)"/>
+<path class="wire" d="M658 1027 H685" marker-end="url(#arrow)"/>
+<path class="wire" d="M729 1027 H763" marker-end="url(#arrow)"/>
+<path class="wire" d="M909 1027 H947" marker-end="url(#arrow)"/>
+<path class="wire" d="M1155 1027 H1194" marker-end="url(#arrow)"/>
+<path class="wire" d="M1238 1027 H1324" marker-end="url(#arrow)"/>
+<path class="wire side" d="M179 1027 V1097 H707 V1049" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M744 1027 V1097 H1216 V1049" marker-end="url(#arrow-side)"/>
+<circle cx="179" cy="1027" r="3.4" fill="#16647d"/>
+<circle cx="744" cy="1027" r="3.4" fill="#16647d"/>
+<text x="125" y="1033" class="label" font-size="16" text-anchor="middle">fc 输出</text>
+<rect class="node" x="201" y="998" width="147" height="58"/>
+<text x="274.5" y="1034.0" class="label" font-size="18" text-anchor="middle">RMSNorm 1</text>
+<rect class="node" x="384" y="998" width="274" height="58"/>
+<text x="521.0" y="1024.0" class="label" font-size="20" text-anchor="middle">门控完整注意力</text>
+<text x="521.0" y="1048.0" class="muted" font-size="15" text-anchor="middle">Q/K RoPE · 因果掩码 · KV</text>
+<circle class="node" cx="707" cy="1027" r="22"/>
+<text x="707" y="1034.82" class="label" font-size="23" text-anchor="middle">+</text>
+<rect class="node" x="763" y="998" width="146" height="58"/>
+<text x="836.0" y="1034.0" class="label" font-size="18" text-anchor="middle">RMSNorm 2</text>
+<rect class="node" x="947" y="998" width="208" height="58"/>
+<text x="1051.0" y="1034.0" class="label" font-size="20" text-anchor="middle">SwiGLU MLP</text>
+<circle class="node" cx="1216" cy="1027" r="22"/>
+<text x="1216" y="1034.82" class="label" font-size="23" text-anchor="middle">+</text>
+<text x="1372" y="1033" class="label" font-size="19" text-anchor="middle">块输出</text>
+<text x="454" y="1090" class="edge side-label" font-size="16" text-anchor="middle">注意力残差</text>
+<text x="984" y="1090" class="edge side-label" font-size="16" text-anchor="middle">MLP 残差</text>
+</g>
+<g id="verify">
+<rect class="frame" x="64" y="1182" width="1392" height="520"/>
+<text x="84" y="1222" class="heading" font-size="26" text-anchor="start">P4 主模型一次前向验证四个位置</text>
+<text x="84" y="1252" class="muted" font-size="17" text-anchor="start">每个输入行各预测下一个 token ID。按行顺序把四个预测记作 t₁、t₂、t₃、t₄。</text>
+</g>
+<path class="wire" d="M275 1358 H316" marker-end="url(#arrow)"/>
+<path class="wire" d="M479 1358 H518" marker-end="url(#arrow)"/>
+<path class="wire" d="M853 1358 H894" marker-end="url(#arrow)"/>
+<path class="wire" d="M1067 1358 H1107" marker-end="url(#arrow)"/>
+<path class="wire" d="M1256 1392 V1411 H878 V1432" marker-end="url(#arrow)"/>
+<path class="wire side skip" d="M685 1300 V1324" marker-end="url(#arrow-side)"/>
+<text x="685" y="1291" class="side-label" font-size="16" text-anchor="middle">已提交前缀 · 全注意力 KV 与 GDN 状态</text>
+<text x="176" y="1351" class="label" font-size="24" text-anchor="middle">[a, d₁, d₂, d₃]</text>
+<text x="176" y="1377" class="muted" font-size="16" text-anchor="middle">一个 4 行输入块</text>
+<rect class="node" x="316" y="1324" width="163" height="68"/>
+<text x="397.5" y="1355.0" class="label" font-size="20" text-anchor="middle">词嵌入</text>
+<text x="397.5" y="1379.0" class="muted" font-size="16" text-anchor="middle">4 × 2048</text>
+<rect class="node expanded" x="518" y="1324" width="335" height="68"/>
+<text x="685.5" y="1355.0" class="label" font-size="22" text-anchor="middle">主模型 24 层</text>
+<text x="685.5" y="1379.0" class="muted" font-size="16" text-anchor="middle">6 组 ×（3 层 GDN + 1 层完整注意力）</text>
+<rect class="node" x="894" y="1324" width="173" height="68"/>
+<text x="980.5" y="1355.0" class="label" font-size="19" text-anchor="middle">末端 RMSNorm</text>
+<text x="980.5" y="1379.0" class="muted" font-size="16" text-anchor="middle">得到 H₀…H₃</text>
+<a href="qwen35-2b-lm-head.svg"><title>查看 主模型词表头</title>
+<rect class="node expanded" x="1107" y="1324" width="298" height="68"/>
+<text x="1256.0" y="1355.0" class="label" font-size="21" text-anchor="middle">主模型词表头</text>
+<text x="1256.0" y="1379.0" class="muted" font-size="16" text-anchor="middle">逐行粗筛、BF16 精排与选 ID</text>
+</a>
+<rect class="frame" x="85" y="1432" width="836" height="219"/>
+<text x="103" y="1461" class="heading" font-size="20" text-anchor="start">输入行到预测位置的对应关系</text>
+<rect x="780" y="1577" width="121" height="57" fill="#eef6ed"/>
+<line class="rule" x1="101" y1="1587" x2="905" y2="1587"/>
+<text x="103" y="1498" class="muted" font-size="17" text-anchor="start">P4 行</text>
+<text x="344" y="1498" class="label" font-size="20" text-anchor="middle">0</text>
+<text x="512" y="1498" class="label" font-size="20" text-anchor="middle">1</text>
+<text x="680" y="1498" class="label" font-size="20" text-anchor="middle">2</text>
+<text x="848" y="1498" class="label" font-size="20" text-anchor="middle">3</text>
+<text x="103" y="1536" class="muted" font-size="17" text-anchor="start">本行输入</text>
+<text x="344" y="1536" class="label" font-size="20" text-anchor="middle">a</text>
+<text x="512" y="1536" class="label" font-size="20" text-anchor="middle">d₁</text>
+<text x="680" y="1536" class="label" font-size="20" text-anchor="middle">d₂</text>
+<text x="848" y="1536" class="label" font-size="20" text-anchor="middle">d₃</text>
+<text x="103" y="1573" class="muted" font-size="17" text-anchor="start">主模型隐藏状态</text>
+<text x="344" y="1573" class="label" font-size="20" text-anchor="middle">H₀</text>
+<text x="512" y="1573" class="label" font-size="20" text-anchor="middle">H₁</text>
+<text x="680" y="1573" class="label" font-size="20" text-anchor="middle">H₂</text>
+<text x="848" y="1573" class="label" font-size="20" text-anchor="middle">H₃</text>
+<text x="103" y="1620" class="label" font-size="17" text-anchor="start">本行预测的下一 ID</text>
+<text x="344" y="1620" class="label" font-size="22" text-anchor="middle">t₁</text>
+<text x="512" y="1620" class="label" font-size="22" text-anchor="middle">t₂</text>
+<text x="680" y="1620" class="label" font-size="22" text-anchor="middle">t₃</text>
+<text x="848" y="1620" class="label side-label" font-size="22" text-anchor="middle">t₄</text>
+<rect class="subframe" x="956" y="1432" width="477" height="244"/>
+<text x="974" y="1462" class="heading" font-size="20" text-anchor="start">完整注意力的块内因果掩码</text>
+<text x="974" y="1488" class="muted" font-size="16" text-anchor="start">每行还可见已缓存的前缀。✓ 表示可见。</text>
+<text x="974" y="1522" class="muted" font-size="16" text-anchor="start">查询 ＼ 键</text>
+<text x="1126" y="1522" class="label" font-size="18" text-anchor="middle">a</text>
+<text x="1209" y="1522" class="label" font-size="18" text-anchor="middle">d₁</text>
+<text x="1292" y="1522" class="label" font-size="18" text-anchor="middle">d₂</text>
+<text x="1375" y="1522" class="label" font-size="18" text-anchor="middle">d₃</text>
+<text x="1018" y="1554" class="label" font-size="18" text-anchor="middle">a</text>
+<rect x="1095" y="1536" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1126" y="1555" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1178" y="1536" width="62" height="26" fill="#fff" stroke="#c1d3db"/>
+<text x="1209" y="1555" class="muted" font-size="17" text-anchor="middle">·</text>
+<rect x="1261" y="1536" width="62" height="26" fill="#fff" stroke="#c1d3db"/>
+<text x="1292" y="1555" class="muted" font-size="17" text-anchor="middle">·</text>
+<rect x="1344" y="1536" width="62" height="26" fill="#fff" stroke="#c1d3db"/>
+<text x="1375" y="1555" class="muted" font-size="17" text-anchor="middle">·</text>
+<text x="1018" y="1585" class="label" font-size="18" text-anchor="middle">d₁</text>
+<rect x="1095" y="1567" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1126" y="1586" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1178" y="1567" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1209" y="1586" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1261" y="1567" width="62" height="26" fill="#fff" stroke="#c1d3db"/>
+<text x="1292" y="1586" class="muted" font-size="17" text-anchor="middle">·</text>
+<rect x="1344" y="1567" width="62" height="26" fill="#fff" stroke="#c1d3db"/>
+<text x="1375" y="1586" class="muted" font-size="17" text-anchor="middle">·</text>
+<text x="1018" y="1616" class="label" font-size="18" text-anchor="middle">d₂</text>
+<rect x="1095" y="1598" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1126" y="1617" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1178" y="1598" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1209" y="1617" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1261" y="1598" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1292" y="1617" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1344" y="1598" width="62" height="26" fill="#fff" stroke="#c1d3db"/>
+<text x="1375" y="1617" class="muted" font-size="17" text-anchor="middle">·</text>
+<text x="1018" y="1647" class="label" font-size="18" text-anchor="middle">d₃</text>
+<rect x="1095" y="1629" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1126" y="1648" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1178" y="1629" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1209" y="1648" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1261" y="1629" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1292" y="1648" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<rect x="1344" y="1629" width="62" height="26" fill="#ddecf1" stroke="#c1d3db"/>
+<text x="1375" y="1648" class="side-label" font-size="17" text-anchor="middle">✓</text>
+<text x="85" y="1681" class="muted" font-size="17" text-anchor="start">第 3 行先读入 d₃，再预测 t₄。三个草稿全收时，t₄ 成为本轮额外输出的 token。</text>
+<g id="commit">
+<rect class="frame" x="64" y="1722" width="1392" height="542"/>
+<text x="84" y="1762" class="heading" font-size="26" text-anchor="start">从第一个草稿开始核对并提交</text>
+<text x="84" y="1792" class="muted" font-size="17" text-anchor="start">按次序比对 token ID，记录从 d₁ 开始连续匹配的长度 k。</text>
+</g>
+<text x="159" y="1862" class="label side-label" font-size="21" text-anchor="middle">d₁</text>
+<text x="335" y="1862" class="label" font-size="21" text-anchor="middle">t₁</text>
+<path class="wire side" d="M185 1856 H224" marker-end="url(#arrow-side)"/>
+<path class="wire" d="M309 1856 H270" marker-end="url(#arrow)"/>
+<circle class="node" cx="247" cy="1856" r="23"/>
+<text x="247" y="1862.12" class="label" font-size="18" text-anchor="middle">==</text>
+<path class="wire" d="M247 1879 V1913"/>
+<text x="444" y="1862" class="label side-label" font-size="21" text-anchor="middle">d₂</text>
+<text x="620" y="1862" class="label" font-size="21" text-anchor="middle">t₂</text>
+<path class="wire side" d="M470 1856 H509" marker-end="url(#arrow-side)"/>
+<path class="wire" d="M594 1856 H555" marker-end="url(#arrow)"/>
+<circle class="node" cx="532" cy="1856" r="23"/>
+<text x="532" y="1862.12" class="label" font-size="18" text-anchor="middle">==</text>
+<path class="wire" d="M532 1879 V1913"/>
+<text x="729" y="1862" class="label side-label" font-size="21" text-anchor="middle">d₃</text>
+<text x="905" y="1862" class="label" font-size="21" text-anchor="middle">t₃</text>
+<path class="wire side" d="M755 1856 H794" marker-end="url(#arrow-side)"/>
+<path class="wire" d="M879 1856 H840" marker-end="url(#arrow)"/>
+<circle class="node" cx="817" cy="1856" r="23"/>
+<text x="817" y="1862.12" class="label" font-size="18" text-anchor="middle">==</text>
+<path class="wire" d="M817 1879 V1913"/>
+<path class="wire" d="M247 1913 H1054" marker-end="url(#arrow)"/>
+<circle cx="532" cy="1913" r="3.4" fill="#46556a"/>
+<circle cx="817" cy="1913" r="3.4" fill="#46556a"/>
+<rect class="node featured" x="1054" y="1878" width="335" height="70"/>
+<text x="1221.5" y="1910.0" class="label" font-size="21" text-anchor="middle">连续匹配计数 k</text>
+<text x="1221.5" y="1934.0" class="muted" font-size="16" text-anchor="middle">遇到第一次不相等就停止</text>
+<path class="wire" d="M1222 1948 V1964" marker-end="url(#arrow)"/>
+<rect class="frame" x="86" y="1964" width="1348" height="130"/>
+<rect x="1108" y="1965" width="281" height="128" fill="#eef6ed"/>
+<line class="rule" x1="104" y1="1997" x2="1416" y2="1997"/>
+<line class="rule" x1="104" y1="2040" x2="1416" y2="2040"/>
+<text x="105" y="1987" class="muted" font-size="18" text-anchor="start">匹配数 k</text>
+<text x="420" y="1987" class="label" font-size="21" text-anchor="middle">0</text>
+<text x="697" y="1987" class="label" font-size="21" text-anchor="middle">1</text>
+<text x="974" y="1987" class="label" font-size="21" text-anchor="middle">2</text>
+<text x="1251" y="1987" class="label" font-size="21" text-anchor="middle">3</text>
+<text x="105" y="2027" class="label" font-size="18" text-anchor="start">本轮新输出</text>
+<text x="420" y="2027" class="label" font-size="21" text-anchor="middle">[t₁]</text>
+<text x="697" y="2027" class="label" font-size="21" text-anchor="middle">[d₁, t₂]</text>
+<text x="974" y="2027" class="label" font-size="21" text-anchor="middle">[d₁, d₂, t₃]</text>
+<text x="1251" y="2027" class="label side-label" font-size="21" text-anchor="middle">[d₁, d₂, d₃, t₄]</text>
+<text x="105" y="2067" class="muted" font-size="18" text-anchor="start">主模型缓存新增</text>
+<text x="420" y="2067" class="label" font-size="21" text-anchor="middle">[a]</text>
+<text x="697" y="2067" class="label" font-size="21" text-anchor="middle">[a, d₁]</text>
+<text x="974" y="2067" class="label" font-size="21" text-anchor="middle">[a, d₁, d₂]</text>
+<text x="1251" y="2067" class="label" font-size="21" text-anchor="middle">[a, d₁, d₂, d₃]</text>
+<text x="87" y="2126" class="muted" font-size="18" text-anchor="start">主模型提交本轮输入的前 k+1 行，保存这段前缀的 KV、GDN 卷积与递推状态。</text>
+<text x="87" y="2159" class="label" font-size="18" text-anchor="start">新锚 a′ = tₖ₊₁ 本轮输出，随主模型末状态 Hₖ 进入下一轮。</text>
+<text x="87" y="2193" class="muted" font-size="18" text-anchor="start">默认草稿缓存会在验证前回退到首草稿调用后。下轮用主模型的状态重放已接收的草稿。</text>
+<text x="87" y="2226" class="muted" font-size="18" text-anchor="start">下一轮首调用读入 [(H₀, d₁), …, (Hₖ₋₁, dₖ), (Hₖ, a′)]。k = 0 时只读最后一对。</text>
+<text x="87" y="2251" class="side-label" font-size="17" text-anchor="start">有多对时走 MTP P4 补写缓存，用末行提出首草稿。</text>
+<line class="rule" x1="64" y1="2290" x2="1456" y2="2290"/>
+<a href="https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/config.json">
+<text x="64" y="2325" class="source" font-size="16" text-anchor="start">Qwen3.5-2B 模型配置</text>
+</a>
+<a href="../compiler/build_mtp.py">
+<text x="403" y="2325" class="source" font-size="16" text-anchor="start">MTP 单元建图</text>
+</a>
+<a href="../runtime/speculative.cpp">
+<text x="672" y="2325" class="source" font-size="16" text-anchor="start">板端验证及缓存提交</text>
+</a>
+<a href="../app/engine.py">
+<text x="1030" y="2325" class="source" font-size="16" text-anchor="start">板端三草稿配置</text>
+</a>
+</svg>

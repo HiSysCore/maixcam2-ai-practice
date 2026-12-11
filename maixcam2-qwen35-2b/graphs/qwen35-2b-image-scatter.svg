@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1015" viewBox="0 0 1520 1015" role="img" aria-labelledby="title desc">
+<title id="title">Scatter · 图文嵌入合并</title>
+<desc id="desc">图像占位 ID 用于构造掩码。masked_scatter 依序把图像特征写入文字序列中带掩码的向量行，再把组合后的输入交给语言模型。</desc>
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 11 10" refX="10.5" refY="5" markerWidth="11" markerHeight="10" orient="auto">
+    <path d="M0 0 L11 5 L0 10 Z" fill="#46556a"/>
+  </marker>
+  <marker id="arrow-side" markerUnits="userSpaceOnUse" viewBox="0 0 11 10" refX="10.5" refY="5" markerWidth="11" markerHeight="10" orient="auto">
+    <path d="M0 0 L11 5 L0 10 Z" fill="#16647d"/>
+  </marker>
+  <style>
+    text { font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",Arial,sans-serif; fill:#142131; }
+    .heading { font-weight:700; }
+    .label { font-weight:600; }
+    .muted { fill:#475568; }
+    .side-label { fill:#12566c; }
+    .edge { fill:#394b5f; stroke:#fff; stroke-width:5; paint-order:stroke; stroke-linejoin:round; }
+    .edge.side-label { fill:#12566c; }
+    .source { fill:#165b77; }
+    .node { fill:#fff; stroke:#23384d; stroke-width:1.85; }
+    .featured { fill:#edf7fa; stroke:#16647d; }
+    .expanded { fill:#f7f2fb; stroke:#6e3e96; }
+    .frame { fill:#fff; stroke:#cbd5df; stroke-width:1.2; }
+    .subframe { fill:#f6fafc; stroke:#a6c0cd; stroke-width:1.4; }
+    .wire { fill:none; stroke:#46556a; stroke-width:1.85; stroke-linejoin:round; stroke-linecap:round; }
+    .side { stroke:#16647d; }
+    .skip { stroke-dasharray:7 5; }
+    .rule { stroke:#cbd5df; stroke-width:1.2; }
+    a:hover text.source, a:focus text.source { text-decoration:underline; }
+    a:hover .node, a:focus .node { stroke-width:2.8; }
+  </style>
+</defs>
+<rect width="1520" height="1015" fill="#fff"/>
+<a href="qwen35-2b-original-operators.svg#image-scatter">
+<text x="64" y="32" class="source" font-size="17" text-anchor="start">↖ Qwen3.5-2B 原版主图</text>
+</a>
+<text x="64" y="81" class="heading" font-size="40" text-anchor="start">Scatter · 图文嵌入合并</text>
+<text x="64" y="119" class="muted" font-size="20" text-anchor="start">主图位置 · Token Embedding 与视觉编码器 → Scatter → 语言解码块</text>
+<rect class="node" x="1094" y="96" width="27" height="24"/>
+<text x="1133" y="116" class="muted" font-size="16" text-anchor="start">复合算子</text>
+<circle class="node" cx="1290" cy="108" r="15"/>
+<text x="1290" y="113.44" class="label" font-size="16" text-anchor="middle">+</text>
+<text x="1318" y="116" class="muted" font-size="16" text-anchor="start">基础运算</text>
+<rect class="frame" x="64" y="145" width="1392" height="459"/>
+<text x="84" y="185" class="heading" font-size="26" text-anchor="start">按图像占位写入视觉向量</text>
+<text x="518" y="227" class="label" font-size="23" text-anchor="middle">input_ids · [B, L]</text>
+<text x="518" y="253" class="muted" font-size="17" text-anchor="middle">序列已包含图像占位 ID</text>
+<path class="wire" d="M518 261 V277 H288 V301" marker-end="url(#arrow)"/>
+<path class="wire" d="M518 277 H750 V305" marker-end="url(#arrow)"/>
+<circle cx="518" cy="277" r="3.4" fill="#46556a"/>
+<path class="wire side" d="M864 327 H772" marker-end="url(#arrow-side)"/>
+<path class="wire" d="M750 349 V378" marker-end="url(#arrow)"/>
+<path class="wire" d="M1217 253 V301" marker-end="url(#arrow)"/>
+<path class="wire" d="M288 369 V508 H583" marker-end="url(#arrow)"/>
+<path class="wire side" d="M750 443 V470" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M1217 369 V508 H937" marker-end="url(#arrow-side)"/>
+<path class="wire" d="M750 546 V561" marker-end="url(#arrow)"/>
+<rect class="node" x="181" y="301" width="214" height="68"/>
+<text x="288.0" y="332.0" class="label" font-size="21" text-anchor="middle">Token Embedding</text>
+<text x="288.0" y="356.0" class="muted" font-size="16" text-anchor="middle">按 ID 查词嵌入</text>
+<circle class="node" cx="750" cy="327" r="22"/>
+<text x="750" y="333.12" class="label" font-size="18" text-anchor="middle">==</text>
+<text x="874" y="334" class="side-label" font-size="17" text-anchor="start">图像 ID 248056</text>
+<rect class="node featured" x="627" y="378" width="246" height="65"/>
+<text x="750.0" y="407.5" class="label" font-size="21" text-anchor="middle">扩展掩码维度</text>
+<text x="750.0" y="431.5" class="muted" font-size="16" text-anchor="middle">unsqueeze(-1)</text>
+<text x="774" y="462" class="side-label" font-size="16" text-anchor="start">mask · [B, L, 1]</text>
+<a href="qwen35-2b-vision-encoder.svg">
+<text x="1217" y="241" class="source" font-size="21" text-anchor="middle">视觉编码器输出 V</text>
+</a>
+<rect class="node featured" x="1099" y="301" width="236" height="68"/>
+<text x="1217.0" y="332.0" class="label" font-size="21" text-anchor="middle">拼接图像特征</text>
+<text x="1217.0" y="356.0" class="muted" font-size="16" text-anchor="middle">并对齐嵌入的 dtype／设备</text>
+<text x="302" y="426" class="edge" font-size="18" text-anchor="start">E · [B, L, 2048]</text>
+<text x="1202" y="426" class="edge side-label" font-size="18" text-anchor="end">V · [M, 2048]</text>
+<rect class="node featured" x="583" y="470" width="354" height="76"/>
+<text x="760.0" y="505.0" class="label" font-size="23" text-anchor="middle">masked_scatter</text>
+<text x="760.0" y="529.0" class="muted" font-size="16" text-anchor="middle">广播掩码，依序填入 V 的元素</text>
+<text x="750" y="587" class="label" font-size="22" text-anchor="middle">混合嵌入 [B, L, 2048]  →  语言解码块</text>
+<rect class="frame" x="64" y="623" width="1392" height="309"/>
+<text x="84" y="663" class="heading" font-size="26" text-anchor="start">四个序列位置的替换示意</text>
+<rect x="632" y="688" width="460" height="182" fill="#edf7fa"/>
+<line class="rule" x1="87" y1="723" x2="1432" y2="723"/>
+<line class="rule" x1="87" y1="832" x2="1432" y2="832"/>
+<text x="98" y="709" class="muted" font-size="18" text-anchor="start">序列位置</text>
+<text x="498" y="709" font-size="19" text-anchor="middle">0</text>
+<text x="740" y="709" font-size="19" text-anchor="middle">1</text>
+<text x="982" y="709" font-size="19" text-anchor="middle">2</text>
+<text x="1224" y="709" font-size="19" text-anchor="middle">3</text>
+<text x="98" y="746" class="muted" font-size="18" text-anchor="start">input_ids</text>
+<text x="498" y="746" font-size="19" text-anchor="middle">t₀</text>
+<text x="740" y="746" font-size="19" text-anchor="middle">248056</text>
+<text x="982" y="746" font-size="19" text-anchor="middle">248056</text>
+<text x="1224" y="746" font-size="19" text-anchor="middle">t₁</text>
+<text x="98" y="782" class="muted" font-size="18" text-anchor="start">mask</text>
+<text x="498" y="782" font-size="19" text-anchor="middle">0</text>
+<text x="740" y="782" font-size="19" text-anchor="middle">1</text>
+<text x="982" y="782" font-size="19" text-anchor="middle">1</text>
+<text x="1224" y="782" font-size="19" text-anchor="middle">0</text>
+<text x="98" y="818" class="muted" font-size="18" text-anchor="start">查表后的行</text>
+<text x="498" y="818" font-size="19" text-anchor="middle">e(t₀)</text>
+<text x="740" y="818" font-size="19" text-anchor="middle">e(IMG)</text>
+<text x="982" y="818" font-size="19" text-anchor="middle">e(IMG)</text>
+<text x="1224" y="818" font-size="19" text-anchor="middle">e(t₁)</text>
+<text x="98" y="858" class="label" font-size="18" text-anchor="start">Scatter 输出行</text>
+<text x="498" y="858" font-size="23" text-anchor="middle">e(t₀)</text>
+<text x="740" y="858" class="label side-label" font-size="23" text-anchor="middle">v₀</text>
+<text x="982" y="858" class="label side-label" font-size="23" text-anchor="middle">v₁</text>
+<text x="1224" y="858" font-size="23" text-anchor="middle">e(t₁)</text>
+<text x="98" y="903" class="muted" font-size="18" text-anchor="start">按序将 V[0]、V[1] 写入序列索引 1 和 2。M 个图像占位对应 M 行视觉特征。</text>
+<line class="rule" x1="64" y1="955" x2="1456" y2="955"/>
+<a href="https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/config.json">
+<text x="64" y="990" class="source" font-size="16" text-anchor="start">图像占位与模型配置</text>
+</a>
+<a href="https://github.com/huggingface/transformers/blob/v5.22.1/src/transformers/models/qwen3_5/modeling_qwen3_5.py#L1456-L1502">
+<text x="425" y="990" class="source" font-size="16" text-anchor="start">图文融合前向 · Transformers v5.22.1</text>
+</a>
+<a href="https://docs.pytorch.org/docs/stable/generated/torch.Tensor.masked_scatter_.html">
+<text x="1000" y="990" class="source" font-size="16" text-anchor="start">PyTorch · masked_scatter</text>
+</a>
+</svg>

@@ -52,6 +52,8 @@
 | [gdn/recurrence-gate.onnx](graphs/gdn/recurrence-gate.onnx) | 有理门控函数替代衰减项的改写图 |
 | [vision/patch-256.onnx](graphs/vision/patch-256.onnx) | 单帧 Conv3D 时间轴合并为静态 Conv2D 的视觉 patch 图 |
 
+**结构示意图（SVG）**：[原版算子主图](graphs/qwen35-2b-original-operators.svg) · [视觉编码器](graphs/qwen35-2b-vision-encoder.svg) · [图文 Scatter](graphs/qwen35-2b-image-scatter.svg) · [Decode + MTP 单轮](graphs/qwen35-2b-decode-mtp-step.svg) · [LM Head 词表打分](graphs/qwen35-2b-lm-head.svg)
+
 ---
 
 ## 快速安装与源码复现

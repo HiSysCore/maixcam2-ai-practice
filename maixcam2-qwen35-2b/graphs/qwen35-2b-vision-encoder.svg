@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1556" viewBox="0 0 1520 1556" role="img" aria-labelledby="title desc">
+<title id="title">视觉编码器</title>
+<desc id="desc">单张图像经 Conv3D 切块投影、位置编码和 24 个视觉 Transformer 块。两条残差、16 头自注意力和 Patch Merger 展开在下方，合并后的视觉向量送往 Scatter。</desc>
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 11 10" refX="10.5" refY="5" markerWidth="11" markerHeight="10" orient="auto">
+    <path d="M0 0 L11 5 L0 10 Z" fill="#46556a"/>
+  </marker>
+  <marker id="arrow-side" markerUnits="userSpaceOnUse" viewBox="0 0 11 10" refX="10.5" refY="5" markerWidth="11" markerHeight="10" orient="auto">
+    <path d="M0 0 L11 5 L0 10 Z" fill="#16647d"/>
+  </marker>
+  <style>
+    text { font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",Arial,sans-serif; fill:#142131; }
+    .heading { font-weight:700; }
+    .label { font-weight:600; }
+    .muted { fill:#475568; }
+    .side-label { fill:#12566c; }
+    .edge { fill:#394b5f; stroke:#fff; stroke-width:5; paint-order:stroke; stroke-linejoin:round; }
+    .edge.side-label { fill:#12566c; }
+    .source { fill:#165b77; }
+    .node { fill:#fff; stroke:#23384d; stroke-width:1.85; }
+    .featured { fill:#edf7fa; stroke:#16647d; }
+    .expanded { fill:#f7f2fb; stroke:#6e3e96; }
+    .frame { fill:#fff; stroke:#cbd5df; stroke-width:1.2; }
+    .subframe { fill:#f6fafc; stroke:#a6c0cd; stroke-width:1.4; }
+    .wire { fill:none; stroke:#46556a; stroke-width:1.85; stroke-linejoin:round; stroke-linecap:round; }
+    .side { stroke:#16647d; }
+    .skip { stroke-dasharray:7 5; }
+    .rule { stroke:#cbd5df; stroke-width:1.2; }
+    a:hover text.source, a:focus text.source { text-decoration:underline; }
+    a:hover .node, a:focus .node { stroke-width:2.8; }
+  </style>
+</defs>
+<rect width="1520" height="1556" fill="#fff"/>
+<a href="qwen35-2b-original-operators.svg#vision-encoder">
+<text x="64" y="32" class="source" font-size="17" text-anchor="start">↖ Qwen3.5-2B 原版主图</text>
+</a>
+<text x="64" y="81" class="heading" font-size="40" text-anchor="start">视觉编码器</text>
+<text x="64" y="119" class="muted" font-size="20" text-anchor="start">主图位置 · 图像 → 视觉编码器 → Scatter</text>
+<rect class="node" x="1094" y="96" width="27" height="24"/>
+<text x="1133" y="116" class="muted" font-size="16" text-anchor="start">复合算子</text>
+<circle class="node" cx="1290" cy="108" r="15"/>
+<text x="1290" y="113.44" class="label" font-size="16" text-anchor="middle">+</text>
+<text x="1318" y="116" class="muted" font-size="16" text-anchor="start">基础运算</text>
+<rect class="frame" x="64" y="145" width="1392" height="320"/>
+<text x="84" y="185" class="heading" font-size="26" text-anchor="start">从 RGB 图像到视觉向量</text>
+<text x="84" y="215" class="muted" font-size="17" text-anchor="start">示例采用 256 × 256 单张图像</text>
+<path class="wire" d="M190 266 H231" marker-end="url(#arrow)"/>
+<path class="wire" d="M415 266 H461" marker-end="url(#arrow)"/>
+<path class="wire" d="M656 266 H685" marker-end="url(#arrow)"/>
+<path class="wire" d="M731 266 H774" marker-end="url(#arrow)"/>
+<path class="wire" d="M1001 266 H1048" marker-end="url(#arrow)"/>
+<path class="wire" d="M1240 266 H1279" marker-end="url(#arrow)"/>
+<path class="wire side" d="M323 301 V384 H464" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M430 384 V435 H884 V415" marker-end="url(#arrow-side)"/>
+<circle cx="430" cy="384" r="3.4" fill="#16647d"/>
+<path class="wire side" d="M688 384 H708 V289" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M884 353 V301" marker-end="url(#arrow-side)"/>
+<text x="140" y="257" class="label" font-size="20" text-anchor="middle">静态图像</text>
+<text x="140" y="281" class="muted" font-size="16" text-anchor="middle">256 × 256 RGB</text>
+<rect class="node" x="231" y="231" width="184" height="70"/>
+<text x="323.0" y="263.0" class="label" font-size="21" text-anchor="middle">图像预处理</text>
+<text x="323.0" y="287.0" class="muted" font-size="16" text-anchor="middle">切块、同帧叠为两帧</text>
+<rect class="node" x="461" y="231" width="195" height="70"/>
+<text x="558.5" y="263.0" class="label" font-size="17" text-anchor="middle">Conv3D Patch Embed</text>
+<text x="558.5" y="287.0" class="muted" font-size="16" text-anchor="middle">核与步长 2×16×16</text>
+<text x="440" y="222" class="edge" font-size="16" text-anchor="middle">256 × 1536</text>
+<text x="686" y="222" class="edge" font-size="16" text-anchor="middle">256 × 1024</text>
+<circle class="node" cx="708" cy="266" r="23"/>
+<text x="708" y="274.16" class="label" font-size="24" text-anchor="middle">+</text>
+<a href="#vision-block"><title>查看 视觉 Transformer × 24</title>
+<rect class="node expanded" x="774" y="231" width="227" height="70"/>
+<text x="887.5" y="263.0" class="label" font-size="19" text-anchor="middle">视觉 Transformer × 24</text>
+<text x="887.5" y="287.0" class="muted" font-size="16" text-anchor="middle">每层 16 头 · 每头 64 维</text>
+</a>
+<a href="#patch-merger"><title>查看 Patch Merger</title>
+<rect class="node expanded" x="1048" y="231" width="192" height="70"/>
+<text x="1144.0" y="263.0" class="label" font-size="21" text-anchor="middle">Patch Merger</text>
+<text x="1144.0" y="287.0" class="muted" font-size="16" text-anchor="middle">每组相邻 2×2 patch</text>
+</a>
+<text x="1370" y="260" class="label" font-size="24" text-anchor="middle">64 × 2048</text>
+<a href="qwen35-2b-image-scatter.svg">
+<text x="1370" y="287" class="source" font-size="17" text-anchor="middle">送至 Scatter →</text>
+</a>
+<text x="339" y="330" class="side-label" font-size="16" text-anchor="start">image_grid_thw</text>
+<text x="339" y="355" class="side-label" font-size="16" text-anchor="start">[1, 16, 16]</text>
+<rect class="node featured" x="464" y="353" width="224" height="62"/>
+<text x="576.0" y="381.0" class="label" font-size="21" text-anchor="middle">双线性插值</text>
+<text x="576.0" y="405.0" class="muted" font-size="16" text-anchor="middle">可学习 48×48 位置表</text>
+<rect class="node featured" x="774" y="353" width="220" height="62"/>
+<text x="884.0" y="381.0" class="label" font-size="21" text-anchor="middle">2D RoPE 角度</text>
+<text x="884.0" y="405.0" class="muted" font-size="16" text-anchor="middle">由 H/W 坐标生成 cos、sin</text>
+<text x="915" y="330" class="side-label" font-size="16" text-anchor="start">供每个块旋转 Q、K</text>
+<text x="1072" y="391" class="muted" font-size="19" text-anchor="start">视觉向量的数量随图像尺寸变化</text>
+<g id="vision-block">
+<rect class="frame" x="64" y="484" width="1392" height="280"/>
+<text x="84" y="524" class="heading" font-size="26" text-anchor="start">展开视觉 Transformer 块</text>
+<text x="84" y="554" class="muted" font-size="17" text-anchor="start">每层两次 LayerNorm 和残差相加，进入与离开该块均为 N × 1024</text>
+</g>
+<path class="wire" d="M121 623 H151" marker-end="url(#arrow)"/>
+<path class="wire" d="M280 623 H312" marker-end="url(#arrow)"/>
+<path class="wire" d="M477 623 H503" marker-end="url(#arrow)"/>
+<path class="wire" d="M547 623 H572" marker-end="url(#arrow)"/>
+<path class="wire" d="M700 623 H735" marker-end="url(#arrow)"/>
+<path class="wire" d="M864 623 H897" marker-end="url(#arrow)"/>
+<path class="wire" d="M1006 623 H1040" marker-end="url(#arrow)"/>
+<path class="wire" d="M1172 623 H1204" marker-end="url(#arrow)"/>
+<path class="wire" d="M1248 623 H1324" marker-end="url(#arrow)"/>
+<path class="wire side" d="M136 623 V708 H525 V645" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M560 623 V708 H1226 V645" marker-end="url(#arrow-side)"/>
+<circle cx="136" cy="623" r="3.4" fill="#16647d"/>
+<circle cx="560" cy="623" r="3.4" fill="#16647d"/>
+<text x="110" y="630" class="label" font-size="20" text-anchor="middle">x</text>
+<rect class="node" x="151" y="592" width="129" height="62"/>
+<text x="215.5" y="630.0" class="label" font-size="18" text-anchor="middle">LayerNorm 1</text>
+<a href="#vision-attention"><title>查看 Self-Attention</title>
+<rect class="node expanded" x="312" y="592" width="165" height="62"/>
+<text x="394.5" y="620.0" class="label" font-size="21" text-anchor="middle">Self-Attention</text>
+<text x="394.5" y="644.0" class="muted" font-size="16" text-anchor="middle">视觉多头注意力</text>
+</a>
+<circle class="node" cx="525" cy="623" r="22"/>
+<text x="525" y="631.16" class="label" font-size="24" text-anchor="middle">+</text>
+<rect class="node" x="572" y="592" width="128" height="62"/>
+<text x="636.0" y="630.0" class="label" font-size="18" text-anchor="middle">LayerNorm 2</text>
+<rect class="node" x="735" y="592" width="129" height="62"/>
+<text x="799.5" y="620.0" class="label" font-size="21" text-anchor="middle">Linear</text>
+<text x="799.5" y="644.0" class="muted" font-size="16" text-anchor="middle">1024 → 4096</text>
+<rect class="node" x="897" y="592" width="109" height="62"/>
+<text x="951.5" y="620.0" class="label" font-size="21" text-anchor="middle">GELU</text>
+<text x="951.5" y="644.0" class="muted" font-size="16" text-anchor="middle">tanh 近似</text>
+<rect class="node" x="1040" y="592" width="132" height="62"/>
+<text x="1106.0" y="620.0" class="label" font-size="21" text-anchor="middle">Linear</text>
+<text x="1106.0" y="644.0" class="muted" font-size="16" text-anchor="middle">4096 → 1024</text>
+<circle class="node" cx="1226" cy="623" r="22"/>
+<text x="1226" y="631.16" class="label" font-size="24" text-anchor="middle">+</text>
+<text x="1373" y="630" class="label" font-size="20" text-anchor="middle">块输出</text>
+<text x="328" y="700" class="edge side-label" font-size="16" text-anchor="middle">残差 x</text>
+<text x="890" y="700" class="edge side-label" font-size="16" text-anchor="middle">注意力残差后的 x′</text>
+<text x="950" y="577" class="muted" font-size="16" text-anchor="middle">MLP</text>
+<g id="vision-attention">
+<rect class="frame" x="64" y="782" width="1392" height="365"/>
+<text x="84" y="822" class="heading" font-size="26" text-anchor="start">展开视觉块的 Self-Attention</text>
+<text x="84" y="852" class="muted" font-size="17" text-anchor="start">同一张图内的 patch 做双向注意力，16 个头分别计算</text>
+</g>
+<path class="wire" d="M171 967 H193" marker-end="url(#arrow)"/>
+<path class="wire" d="M353 967 H389" marker-end="url(#arrow)"/>
+<path class="wire" d="M536 947 H632" marker-end="url(#arrow)"/>
+<path class="wire" d="M536 968 H632" marker-end="url(#arrow)"/>
+<path class="wire side" d="M536 988 H573 V1070 H1205 V1001" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M706 907 V933" marker-end="url(#arrow-side)"/>
+<path class="wire" d="M780 948 H791 L806 958" marker-end="url(#arrow)"/>
+<path class="wire" d="M780 986 H791 L806 976" marker-end="url(#arrow)"/>
+<path class="wire" d="M852 967 H888" marker-end="url(#arrow)"/>
+<path class="wire" d="M932 967 H968" marker-end="url(#arrow)"/>
+<path class="wire" d="M1104 967 H1139" marker-end="url(#arrow)"/>
+<path class="wire" d="M1271 967 H1303" marker-end="url(#arrow)"/>
+<path class="wire" d="M1368 1001 V1045" marker-end="url(#arrow)"/>
+<path class="wire" d="M910 926 V945" marker-end="url(#arrow)"/>
+<text x="126" y="960" class="muted" font-size="15" text-anchor="middle">LayerNorm 1</text>
+<text x="126" y="981" class="muted" font-size="15" text-anchor="middle">的输出</text>
+<rect class="node" x="193" y="933" width="160" height="68"/>
+<text x="273.0" y="964.0" class="label" font-size="21" text-anchor="middle">Linear QKV</text>
+<text x="273.0" y="988.0" class="muted" font-size="16" text-anchor="middle">1024 → 3072</text>
+<rect class="node" x="389" y="933" width="147" height="68"/>
+<text x="462.5" y="964.0" class="label" font-size="19" text-anchor="middle">拆分与变形</text>
+<text x="462.5" y="988.0" class="muted" font-size="16" text-anchor="middle">每支 N×16×64</text>
+<text x="582" y="941" class="edge" font-size="16" text-anchor="middle">Q</text>
+<text x="582" y="965" class="edge" font-size="16" text-anchor="middle">K</text>
+<rect class="node featured" x="632" y="933" width="148" height="68"/>
+<text x="706.0" y="964.0" class="label" font-size="21" text-anchor="middle">2D RoPE</text>
+<text x="706.0" y="988.0" class="muted" font-size="16" text-anchor="middle">旋转 Q、K</text>
+<text x="706" y="900" class="side-label" font-size="16" text-anchor="middle">空间网格的 cos、sin</text>
+<circle class="node" cx="828" cy="967" r="24"/>
+<text x="828" y="972.78" class="label" font-size="17" text-anchor="middle">Dot</text>
+<text x="828" y="1024" class="muted" font-size="16" text-anchor="middle">旋转后的 qᵢ · kⱼ</text>
+<circle class="node" cx="910" cy="967" r="22"/>
+<text x="910" y="975.16" class="label" font-size="24" text-anchor="middle">×</text>
+<text x="910" y="920" class="muted" font-size="16" text-anchor="middle">1/√64 = 1/8</text>
+<rect class="node" x="968" y="933" width="136" height="68"/>
+<text x="1036.0" y="964.0" class="label" font-size="21" text-anchor="middle">Softmax</text>
+<text x="1036.0" y="988.0" class="muted" font-size="16" text-anchor="middle">沿 key 位置 j</text>
+<rect class="node" x="1139" y="933" width="132" height="68"/>
+<text x="1205.0" y="964.0" class="label" font-size="19" text-anchor="middle">加权求和</text>
+<text x="1205.0" y="988.0" class="muted" font-size="16" text-anchor="middle">Σⱼ αᵢⱼ vⱼ</text>
+<rect class="node" x="1303" y="933" width="130" height="68"/>
+<text x="1368.0" y="964.0" class="label" font-size="18" text-anchor="middle">拼接 16 头</text>
+<text x="1368.0" y="988.0" class="muted" font-size="14" text-anchor="middle">Linear 1024→1024</text>
+<text x="892" y="1061" class="edge side-label" font-size="17" text-anchor="middle">V · 每头 N × 64</text>
+<text x="1368" y="1071" class="muted" font-size="16" text-anchor="middle">接第一处残差</text>
+<text x="84" y="1121" class="muted" font-size="18" text-anchor="start">以 N = 256 为例，每个头的打分矩阵为 256 × 256，Softmax 后沿 V 的 patch 维加权。</text>
+<g id="patch-merger">
+<rect class="frame" x="64" y="1165" width="1392" height="307"/>
+<text x="84" y="1205" class="heading" font-size="26" text-anchor="start">展开 Patch Merger</text>
+<text x="84" y="1235" class="muted" font-size="17" text-anchor="start">每四个相邻 patch 合为一个向量，并投影到语言模型的 2048 维</text>
+</g>
+<path class="wire" d="M179 1320 H209" marker-end="url(#arrow)"/>
+<path class="wire" d="M356 1320 H398" marker-end="url(#arrow)"/>
+<path class="wire" d="M624 1320 H668" marker-end="url(#arrow)"/>
+<path class="wire" d="M826 1320 H866" marker-end="url(#arrow)"/>
+<path class="wire" d="M973 1320 H1014" marker-end="url(#arrow)"/>
+<path class="wire" d="M1178 1320 H1272" marker-end="url(#arrow)"/>
+<text x="130" y="1313" class="label" font-size="19" text-anchor="middle">256 × 1024</text>
+<text x="130" y="1336" class="muted" font-size="16" text-anchor="middle">视觉块输出</text>
+<rect class="node" x="209" y="1286" width="147" height="68"/>
+<text x="282.5" y="1317.0" class="label" font-size="21" text-anchor="middle">LayerNorm</text>
+<text x="282.5" y="1341.0" class="muted" font-size="16" text-anchor="middle">逐 patch 归一化</text>
+<rect class="node featured" x="398" y="1286" width="226" height="68"/>
+<text x="511.0" y="1317.0" class="label" font-size="21" text-anchor="middle">2×2 空间拼接</text>
+<text x="511.0" y="1341.0" class="muted" font-size="16" text-anchor="middle">256×1024 → 64×4096</text>
+<rect class="node" x="668" y="1286" width="158" height="68"/>
+<text x="747.0" y="1317.0" class="label" font-size="21" text-anchor="middle">Linear</text>
+<text x="747.0" y="1341.0" class="muted" font-size="16" text-anchor="middle">4096 → 4096</text>
+<rect class="node" x="866" y="1286" width="107" height="68"/>
+<text x="919.5" y="1327.0" class="label" font-size="21" text-anchor="middle">GELU</text>
+<rect class="node" x="1014" y="1286" width="164" height="68"/>
+<text x="1096.0" y="1317.0" class="label" font-size="21" text-anchor="middle">Linear</text>
+<text x="1096.0" y="1341.0" class="muted" font-size="16" text-anchor="middle">4096 → 2048</text>
+<text x="1361" y="1314" class="label" font-size="22" text-anchor="middle">64 × 2048</text>
+<a href="qwen35-2b-image-scatter.svg">
+<text x="1361" y="1341" class="source" font-size="17" text-anchor="middle">送至 Scatter →</text>
+</a>
+<text x="84" y="1406" class="muted" font-size="18" text-anchor="start">空间网格 16 × 16 → 8 × 8。先归一化各 patch，再把同一 2×2 组的四个通道向量拼起来。</text>
+<line class="rule" x1="64" y1="1496" x2="1456" y2="1496"/>
+<a href="https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/config.json">
+<text x="64" y="1531" class="source" font-size="16" text-anchor="start">Qwen3.5-2B 模型配置</text>
+</a>
+<a href="https://github.com/huggingface/transformers/blob/v5.22.1/src/transformers/models/qwen2_vl/image_processing_qwen2_vl.py">
+<text x="421" y="1531" class="source" font-size="16" text-anchor="start">图像预处理</text>
+</a>
+<a href="https://github.com/huggingface/transformers/blob/v5.22.1/src/transformers/models/qwen3_5/modeling_qwen3_5.py#L1010-L1085">
+<text x="682" y="1531" class="source" font-size="16" text-anchor="start">视觉编码器前向 · Transformers v5.22.1</text>
+</a>
+</svg>

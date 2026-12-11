@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1042" viewBox="0 0 1520 1042" role="img" aria-labelledby="title desc">
+<title id="title">LM Head · 词表打分</title>
+<desc id="desc">取语言主干的当前隐藏向量，与共享词嵌入矩阵的每一行做点积。输出为全词表 logits，生成流程再用贪心或采样选出下一个 token ID。</desc>
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 11 10" refX="10.5" refY="5" markerWidth="11" markerHeight="10" orient="auto">
+    <path d="M0 0 L11 5 L0 10 Z" fill="#46556a"/>
+  </marker>
+  <marker id="arrow-side" markerUnits="userSpaceOnUse" viewBox="0 0 11 10" refX="10.5" refY="5" markerWidth="11" markerHeight="10" orient="auto">
+    <path d="M0 0 L11 5 L0 10 Z" fill="#16647d"/>
+  </marker>
+  <style>
+    text { font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",Arial,sans-serif; fill:#142131; }
+    .heading { font-weight:700; }
+    .label { font-weight:600; }
+    .muted { fill:#475568; }
+    .side-label { fill:#12566c; }
+    .edge { fill:#394b5f; stroke:#fff; stroke-width:5; paint-order:stroke; stroke-linejoin:round; }
+    .edge.side-label { fill:#12566c; }
+    .source { fill:#165b77; }
+    .node { fill:#fff; stroke:#23384d; stroke-width:1.85; }
+    .featured { fill:#edf7fa; stroke:#16647d; }
+    .expanded { fill:#f7f2fb; stroke:#6e3e96; }
+    .frame { fill:#fff; stroke:#cbd5df; stroke-width:1.2; }
+    .subframe { fill:#f6fafc; stroke:#a6c0cd; stroke-width:1.4; }
+    .wire { fill:none; stroke:#46556a; stroke-width:1.85; stroke-linejoin:round; stroke-linecap:round; }
+    .side { stroke:#16647d; }
+    .skip { stroke-dasharray:7 5; }
+    .rule { stroke:#cbd5df; stroke-width:1.2; }
+    a:hover text.source, a:focus text.source { text-decoration:underline; }
+    a:hover .node, a:focus .node { stroke-width:2.8; }
+  </style>
+</defs>
+<rect width="1520" height="1042" fill="#fff"/>
+<a href="qwen35-2b-original-operators.svg#lm-head">
+<text x="64" y="32" class="source" font-size="17" text-anchor="start">↖ Qwen3.5-2B 原版主图</text>
+</a>
+<text x="64" y="81" class="heading" font-size="40" text-anchor="start">LM Head · 词表打分</text>
+<text x="64" y="119" class="muted" font-size="20" text-anchor="start">主图位置 · 语言解码块 → 最终 RMSNorm → LM Head</text>
+<rect class="node" x="1094" y="96" width="27" height="24"/>
+<text x="1133" y="116" class="muted" font-size="16" text-anchor="start">复合算子</text>
+<circle class="node" cx="1290" cy="108" r="15"/>
+<text x="1290" y="113.44" class="label" font-size="16" text-anchor="middle">+</text>
+<text x="1318" y="116" class="muted" font-size="16" text-anchor="start">基础运算</text>
+<rect class="frame" x="64" y="145" width="1392" height="441"/>
+<text x="84" y="185" class="heading" font-size="26" text-anchor="start">把一个位置的 2048 维表示映射到整个词表</text>
+<rect class="subframe" x="573" y="207" width="855" height="295"/>
+<text x="596" y="241" class="heading" font-size="23" text-anchor="start">LM Head · 无偏置线性投影</text>
+<text x="1407" y="241" class="side-label" font-size="17" text-anchor="end">矩阵 E · [248320, 2048] · 与 Token Embedding 共享</text>
+<path class="wire" d="M184 285 V305" marker-end="url(#arrow)"/>
+<path class="wire" d="M266 336 H312" marker-end="url(#arrow)"/>
+<path class="wire side" d="M495 336 H637" marker-end="url(#arrow-side)"/>
+<path class="wire side" d="M637 294 V443"/>
+<path class="wire side" d="M637 294 H936" marker-end="url(#arrow-side)"/>
+<circle cx="637" cy="294" r="3.4" fill="#16647d"/>
+<text x="783" y="282" class="edge side-label" font-size="17" text-anchor="middle">h</text>
+<path class="wire" d="M910 260 H961 V269" marker-end="url(#arrow)"/>
+<text x="903" y="265" class="muted" font-size="17" text-anchor="end">E[0, :]</text>
+<circle class="node" cx="961" cy="294" r="25"/>
+<text x="961" y="300.12" class="label" font-size="18" text-anchor="middle">Dot</text>
+<path class="wire" d="M986 294 H1132" marker-end="url(#arrow)"/>
+<text x="1151" y="301" class="label" font-size="22" text-anchor="start">z[0]</text>
+<text x="1169" y="338" class="muted" font-size="21" text-anchor="middle">⋮</text>
+<path class="wire side" d="M637 369 H936" marker-end="url(#arrow-side)"/>
+<circle cx="637" cy="369" r="3.4" fill="#16647d"/>
+<text x="783" y="357" class="edge side-label" font-size="17" text-anchor="middle">h</text>
+<path class="wire" d="M910 335 H961 V344" marker-end="url(#arrow)"/>
+<text x="903" y="340" class="muted" font-size="17" text-anchor="end">E[i, :]</text>
+<circle class="node" cx="961" cy="369" r="25"/>
+<text x="961" y="375.12" class="label" font-size="18" text-anchor="middle">Dot</text>
+<path class="wire" d="M986 369 H1132" marker-end="url(#arrow)"/>
+<text x="1151" y="376" class="label" font-size="22" text-anchor="start">z[i]</text>
+<text x="1169" y="413" class="muted" font-size="21" text-anchor="middle">⋮</text>
+<path class="wire side" d="M637 443 H936" marker-end="url(#arrow-side)"/>
+<circle cx="637" cy="443" r="3.4" fill="#16647d"/>
+<text x="783" y="431" class="edge side-label" font-size="17" text-anchor="middle">h</text>
+<path class="wire" d="M910 409 H961 V418" marker-end="url(#arrow)"/>
+<text x="903" y="414" class="muted" font-size="17" text-anchor="end">E[248319, :]</text>
+<circle class="node" cx="961" cy="443" r="25"/>
+<text x="961" y="449.12" class="label" font-size="18" text-anchor="middle">Dot</text>
+<path class="wire" d="M986 443 H1132" marker-end="url(#arrow)"/>
+<text x="1151" y="450" class="label" font-size="22" text-anchor="start">z[248319]</text>
+<text x="184" y="277" class="muted" font-size="17" text-anchor="middle">语言主干输出</text>
+<rect class="node" x="102" y="305" width="164" height="62"/>
+<text x="184.0" y="343.0" class="label" font-size="20" text-anchor="middle">最终 RMSNorm</text>
+<rect class="node" x="312" y="305" width="183" height="62"/>
+<text x="403.5" y="333.0" class="label" font-size="21" text-anchor="middle">选择输出位置</text>
+<text x="403.5" y="357.0" class="muted" font-size="16" text-anchor="middle">生成时通常取末位置</text>
+<text x="513" y="321" class="edge side-label" font-size="17" text-anchor="start">h · [2048]</text>
+<text x="596" y="490" class="label" font-size="19" text-anchor="start">每个分数 z[i] = Σₖ h[k] · E[i,k]，k = 0…2047</text>
+<path class="wire" d="M1000 502 V526" marker-end="url(#arrow)"/>
+<text x="1000" y="554" class="label" font-size="23" text-anchor="middle">输出 logits z · 248,320 个候选分数</text>
+<rect class="frame" x="64" y="604" width="1392" height="355"/>
+<text x="84" y="644" class="heading" font-size="26" text-anchor="start">生成流程用 logits 选择下一个 token</text>
+<path class="wire" d="M202 789 H233" marker-end="url(#arrow)"/>
+<path class="wire" d="M448 789 H489 V729 H546" marker-end="url(#arrow)"/>
+<path class="wire" d="M489 789 V848 H546" marker-end="url(#arrow)"/>
+<circle cx="489" cy="789" r="3.4" fill="#46556a"/>
+<path class="wire" d="M700 729 H965 V789 H997" marker-end="url(#arrow)"/>
+<path class="wire" d="M700 848 H748" marker-end="url(#arrow)"/>
+<path class="wire" d="M925 848 H965 V789"/>
+<circle cx="965" cy="789" r="3.4" fill="#46556a"/>
+<path class="wire" d="M1103 789 H1136 V729 H1191" marker-end="url(#arrow)"/>
+<path class="wire" d="M1136 789 V848 H1191" marker-end="url(#arrow)"/>
+<circle cx="1136" cy="789" r="3.4" fill="#46556a"/>
+<text x="144" y="785" class="label" font-size="22" text-anchor="middle">Logits z</text>
+<text x="144" y="809" class="muted" font-size="16" text-anchor="middle">[248320]</text>
+<rect class="node" x="233" y="755" width="215" height="68"/>
+<text x="340.5" y="786.0" class="label" font-size="21" text-anchor="middle">处理 logits</text>
+<text x="340.5" y="810.0" class="muted" font-size="16" text-anchor="middle">按生成配置处理分数</text>
+<text x="620" y="684" class="side-label" font-size="18" text-anchor="middle">贪心</text>
+<rect class="node" x="546" y="695" width="154" height="68"/>
+<text x="623.0" y="726.0" class="label" font-size="21" text-anchor="middle">Argmax</text>
+<text x="623.0" y="750.0" class="muted" font-size="16" text-anchor="middle">选最高分的 ID</text>
+<text x="620" y="803" class="side-label" font-size="18" text-anchor="middle">采样</text>
+<rect class="node" x="546" y="814" width="154" height="68"/>
+<text x="623.0" y="845.0" class="label" font-size="21" text-anchor="middle">Softmax</text>
+<text x="623.0" y="869.0" class="muted" font-size="16" text-anchor="middle">变为概率分布</text>
+<text x="724" y="839" class="edge" font-size="16" text-anchor="middle">p</text>
+<rect class="node" x="748" y="814" width="177" height="68"/>
+<text x="836.5" y="845.0" class="label" font-size="21" text-anchor="middle">Multinomial</text>
+<text x="836.5" y="869.0" class="muted" font-size="16" text-anchor="middle">从分布抽取一个 ID</text>
+<text x="1047" y="795" class="label" font-size="22" text-anchor="middle">token ID</text>
+<rect class="node featured" x="1191" y="695" width="231" height="68"/>
+<text x="1306.5" y="726.0" class="label" font-size="21" text-anchor="middle">追加到生成序列</text>
+<text x="1306.5" y="750.0" class="muted" font-size="16" text-anchor="middle">供下一次生成使用</text>
+<rect class="node featured" x="1191" y="814" width="231" height="68"/>
+<text x="1306.5" y="845.0" class="label" font-size="21" text-anchor="middle">Tokenizer Decode</text>
+<text x="1306.5" y="869.0" class="muted" font-size="16" text-anchor="middle">把 token 序列转成文本</text>
+<line class="rule" x1="64" y1="982" x2="1456" y2="982"/>
+<a href="https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/config.json">
+<text x="64" y="1017" class="source" font-size="16" text-anchor="start">模型配置 · 词表大小与权重共享</text>
+</a>
+<a href="https://github.com/huggingface/transformers/blob/v5.22.1/src/transformers/models/qwen3_5/modeling_qwen3_5.py#L1595-L1701">
+<text x="545" y="1017" class="source" font-size="16" text-anchor="start">LM Head 前向 · Transformers v5.22.1</text>
+</a>
+<a href="https://github.com/huggingface/transformers/blob/v5.22.1/src/transformers/generation/utils.py">
+<text x="1095" y="1017" class="source" font-size="16" text-anchor="start">Transformers 生成流程</text>
+</a>
+</svg>

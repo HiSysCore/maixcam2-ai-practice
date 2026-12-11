@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1520" height="4350" viewBox="0 0 1520 4350" role="img" aria-labelledby="title desc">
 <title id="title">Qwen3.5-2B 原版算子计算图</title>
-<desc id="desc">方框为复合算子，圆形为基础运算。主干的 GDN 和门控 Transformer 解码块都展开为 A。A 中的注意力按层类型展开为 B 或 D。B 的递推方框展开为 C。</desc>
+<desc id="desc">方框为复合算子，圆形为基础运算。主干的 GDN 和门控 Transformer 解码块都展开为 A。A 中的注意力按层类型展开为 B 或 D。B 的递推方框展开为 C。点击视觉编码器、Scatter 或 LM Head 方框打开对应局部图。</desc>
 <defs>
   <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10"
           viewBox="0 0 11 10" refX="10.5" refY="5" orient="auto">
@@ -28,6 +28,8 @@
     .edge-expand {fill:#59317d}
     .rule {stroke:#cbd5df;stroke-width:1.2}
     .source {fill:#165b77}
+    a.detail .node {fill:#f7f2fb;stroke:#6e3e96}
+    a.detail:hover .node, a.detail:focus .node {stroke-width:2.8}
   </style>
 </defs>
 <rect width="1520" height="4350" fill="#fff"/>
@@ -61,16 +63,22 @@
 <rect class="node" x="67" y="274" width="180" height="60"/>
 <text x="157" y="310" font-size="19" text-anchor="middle" font-weight="600">Token Embedding</text>
 </g>
+<a id="vision-encoder" class="detail" href="qwen35-2b-vision-encoder.svg">
+<title>展开视觉编码器</title>
 <g class="operation" data-w="180" data-h="60">
 <rect class="node" x="67" y="368" width="180" height="60"/>
 <text x="157" y="393" font-size="19" text-anchor="middle" font-weight="600">视觉编码器</text>
-<text x="157" y="415" font-size="16" text-anchor="middle">图像或视频</text>
+<text x="157" y="415" font-size="16" text-anchor="middle">图像或视频 · 展开</text>
 </g>
+</a>
+<a id="image-scatter" class="detail" href="qwen35-2b-image-scatter.svg">
+<title>展开Scatter</title>
 <g class="operation" data-w="190" data-h="64">
 <rect class="node" x="306" y="315" width="190" height="64"/>
 <text x="401" y="342" font-size="19" text-anchor="middle" font-weight="600">Scatter</text>
-<text x="401" y="364" font-size="16" text-anchor="middle">替换视觉占位</text>
+<text x="401" y="364" font-size="16" text-anchor="middle">替换视觉占位 · 展开</text>
 </g>
+</a>
 <g class="operation" data-w="202" data-h="66">
 <rect class="node" x="565" y="314" width="202" height="66"/>
 <text x="666" y="342" font-size="19" text-anchor="middle" font-weight="600">GDN 解码块 × 3</text>
@@ -85,11 +93,14 @@
 <rect class="node" x="1090" y="315" width="158" height="64"/>
 <text x="1169" y="353" font-size="19" text-anchor="middle" font-weight="600">最终 RMSNorm</text>
 </g>
+<a id="lm-head" class="detail" href="qwen35-2b-lm-head.svg">
+<title>展开LM Head</title>
 <g class="operation" data-w="166" data-h="64">
 <rect class="node" x="1290" y="315" width="166" height="64"/>
 <text x="1373" y="342" font-size="19" text-anchor="middle" font-weight="600">LM Head</text>
-<text x="1373" y="364" font-size="16" text-anchor="middle">共享嵌入权重</text>
+<text x="1373" y="364" font-size="16" text-anchor="middle">共享嵌入权重 · 展开</text>
 </g>
+</a>
 <text x="796" y="296" font-size="19" text-anchor="middle" class="subtitle">这一组重复 6 次</text>
 <text x="64" y="466" font-size="25" text-anchor="start" class="heading">分图归属</text>
 <path class="wire expand" d="M666 380 L666 442 L796 442"/>
